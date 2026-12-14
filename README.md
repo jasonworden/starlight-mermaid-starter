@@ -54,7 +54,8 @@ After creating your repository, replace the template's details with your own:
 - **Diagrams:** `mermaidKit()` from astro-mermaid-kit at its defaults: the `neutral` palette,
   captions, the Enlarge dialog and the source view. Starlight's theme switch drives the light and
   dark palettes. The kit's Mermaid grammar is registered with Expressive Code, so diagram source is
-  highlighted.
+  highlighted, and the `<MermaidDiagram>` component's source view is drawn by Expressive Code too,
+  matching fences.
 - **Content:** a home page, Getting started, Writing diagrams (fences, the `<MermaidDiagram>`
   component in MDX, the lightbox and source view, accessible titles), Customizing, a diagram
   gallery with one diagram of each type, and Deploying.

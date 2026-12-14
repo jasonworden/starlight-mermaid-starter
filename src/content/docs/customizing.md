@@ -64,6 +64,12 @@ mermaidKit({ inject: { styles: false } });
 
 See [Where the assets go][inject].
 
+## Icon packs and feed behaviour
+
+Two newer options are not used here. `iconPacks` registers icon packs for use in diagram labels,
+and `feed.onUnavailable` (`'source'` or `'error'`) sets what a feed does when a diagram cannot be
+drawn. See the [kit's README][readme] for both.
+
 ## Validation
 
 `pnpm lint:markdown` already fails on a diagram that does not parse. The build can check each

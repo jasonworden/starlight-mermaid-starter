@@ -62,4 +62,15 @@ describe('MermaidDiagram in MDX', () => {
     ]);
     expect(count(html, /<div class="mermaid-figure not-content">/g)).toBe(2);
   });
+
+  it("draws the component's source view with Expressive Code like the fence's", () => {
+    const sources = [...html.matchAll(/<div class="mermaid-source" hidden>(.*?)<\/pre>/gs)].map(
+      ([block]) => block,
+    );
+    expect(sources).toHaveLength(2);
+    for (const block of sources) {
+      expect(block).toContain('<div class="expressive-code">');
+      expect(block).toContain('<pre data-language="mermaid">');
+    }
+  });
 });

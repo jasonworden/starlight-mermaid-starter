@@ -47,3 +47,15 @@ test('the source button shows and hides the highlighted source', async ({ page }
   await toggle.click();
   await expect(source).toBeHidden();
 });
+
+test('the component and the fence show the same Expressive Code source panel', async ({ page }) => {
+  const figures = page.locator('.mermaid-figure');
+  await expect(figures).toHaveCount(2);
+  for (const index of [0, 1]) {
+    const figure = figures.nth(index);
+    await figure.locator('button.mermaid-source-toggle').click();
+    const panel = figure.locator('.mermaid-source .expressive-code');
+    await expect(panel.locator('figure.frame')).toBeVisible();
+    await expect(panel.locator('.copy button')).toHaveCount(1);
+  }
+});
