@@ -1,0 +1,60 @@
+{
+  "name": "starlight-mermaid-starter",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Starlight documentation starter with Mermaid diagrams drawn by astro-mermaid-kit, and Mermaid linting and formatting wired in.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasonworden/starlight-mermaid-starter.git"
+  },
+  "private": true,
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "pnpm lint:code && pnpm lint:markdown && pnpm lint:spelling && pnpm lint:unused && pnpm lint:workflows",
+    "lint:code": "astro sync && eslint \"**/*.{js,mjs,ts}\"",
+    "lint:markdown": "markdownlint-cli2",
+    "lint:spelling": "typos",
+    "lint:unused": "knip",
+    "lint:workflows": "actionlint && zizmor --offline .github",
+    "test:build-output": "vitest run --config vitest.build-output.config.mjs",
+    "test:e2e": "playwright test",
+    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm build && pnpm test:build-output && pnpm test:e2e",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.1",
+    "astro-mermaid-kit": "^0.1.0",
+    "mermaid": "^12.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@mermaid-lint/markdownlint": "^0.68.0",
+    "@mermaid-lint/prettier-plugin": "^0.68.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "husky": "^9.1.7",
+    "knip": "^6.55.0",
+    "lint-staged": "^17.7.0",
+    "markdownlint-cli2": "^0.24.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.16.0 || >=26.3.0"
+  }
+}

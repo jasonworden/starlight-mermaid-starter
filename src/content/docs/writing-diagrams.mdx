@@ -1,0 +1,100 @@
+---
+title: Writing diagrams
+description: Add a diagram with a mermaid fence or the MermaidDiagram component, give it an accessible title, and check it before it ships.
+---
+
+import { MermaidDiagram } from 'astro-mermaid-kit/components';
+
+## Fences
+
+Write a fenced code block with the `mermaid` language in any page under `src/content/docs/`, in
+Markdown or MDX:
+
+````md
+```mermaid
+flowchart LR
+    Draft --> Review --> Publish
+```
+````
+
+The build turns it into this figure:
+
+```mermaid
+flowchart LR
+    Draft --> Review --> Publish
+```
+
+Do not write a caption. The kit adds one under every diagram that names its type, such as "A
+flowchart in Mermaid", and links the type to its page in the Mermaid docs.
+
+A fence nested in a list item or a block quote works the same way. A page without a diagram does
+not download Mermaid.
+
+## The `MermaidDiagram` component
+
+In an MDX page, the `<MermaidDiagram>` component draws a diagram from a string. Use it when the
+source comes from code rather than from the page's text:
+
+```mdx
+import { MermaidDiagram } from 'astro-mermaid-kit/components';
+
+export const steps = ['Draft', 'Review', 'Publish'];
+
+<MermaidDiagram code={`flowchart LR\n    ${steps.join(' --> ')}`} />
+```
+
+export const steps = ['Draft', 'Review', 'Publish'];
+
+<MermaidDiagram code={`flowchart LR\n    ${steps.join(' --> ')}`} />
+
+It makes the same figure as a fence, with the same caption and buttons. Three props leave a part
+out of one diagram: `caption={false}`, `sourceView={false}` and `lightbox={false}`. The linters do
+not see the string, so a broken diagram in a component only shows up in the browser.
+
+## Enlarge and the source view
+
+Two buttons sit above each diagram:
+
+- **Enlarge** opens the diagram in a dialog, where you can zoom and pan. Escape or the close
+  button closes it, and focus returns to the button.
+- **`</>`** shows the diagram's Mermaid source under it, highlighted like the site's other code
+  blocks. Select it again to hide the source.
+
+Both are keyboard accessible. The Enlarge button's accessible name includes the diagram type, such
+as "Enlarge flowchart".
+
+## Accessible titles
+
+Mermaid draws a diagram as an SVG, which a screen reader cannot describe from its shapes. Give
+each diagram a title, and a description when the title is not enough, with `accTitle` and
+`accDescr`:
+
+````md
+```mermaid
+flowchart LR
+    accTitle: How a page is published
+    accDescr: A draft is reviewed, then published.
+    Draft --> Review --> Publish
+```
+````
+
+Mermaid writes them into the SVG as its `<title>` and `<desc>`, and labels the SVG with them.
+Neither is shown on the page.
+
+## Checking a diagram
+
+Run these after you add or change a diagram:
+
+```bash
+pnpm format
+pnpm lint:markdown
+```
+
+`pnpm format` lays out diagram source with
+[`@mermaid-lint/prettier-plugin`](https://github.com/jasonworden/mermaid-lint). `pnpm lint:markdown`
+runs markdownlint with [`@mermaid-lint/markdownlint`](https://github.com/jasonworden/mermaid-lint),
+which reports a diagram that does not parse, with its line and column. Both cover
+`src/content/docs/`; add a glob to `.markdownlint-cli2.mjs` for Markdown elsewhere.
+
+The build can check diagrams too. That is off by default; [Customizing](../customizing/#validation)
+says how to turn it on.
