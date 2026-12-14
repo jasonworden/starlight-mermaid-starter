@@ -47,7 +47,9 @@ export const steps = ['Draft', 'Review', 'Publish'];
 
 <MermaidDiagram code={`flowchart LR\n    ${steps.join(' --> ')}`} />
 
-It makes the same figure as a fence, with the same caption and buttons. Three props leave a part
+It makes the same figure as a fence, with the same caption and buttons, and its source view is
+drawn by Expressive Code exactly like the fence's code block above: the same frame, copy button and
+light and dark themes. Three props leave a part
 out of one diagram: `caption={false}`, `sourceView={false}` and `lightbox={false}`. The linters do
 not see the string, so a broken diagram in a component only shows up in the browser.
 
@@ -57,8 +59,9 @@ Two buttons sit above each diagram:
 
 - **Enlarge** opens the diagram in a dialog, where you can zoom and pan. Escape or the close
   button closes it, and focus returns to the button.
-- **`</>`** shows the diagram's Mermaid source under it, highlighted like the site's other code
-  blocks. Select it again to hide the source.
+- **`</>`** shows the diagram's Mermaid source under it, highlighted by Expressive Code like the
+  site's other code blocks, with the same frame and copy button. It follows the theme switch. Select
+  it again to hide the source.
 
 Both are keyboard accessible. The Enlarge button's accessible name includes the diagram type, such
 as "Enlarge flowchart".

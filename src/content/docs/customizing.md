@@ -64,6 +64,13 @@ mermaidKit({ inject: { styles: false } });
 
 See [Where the assets go][inject].
 
+## Icon packs and feed behaviour
+
+Two newer options are not used here. `iconPacks` registers Iconify icon sets for architecture
+diagrams and flowchart icon shapes. `feed.onUnavailable` (`'source'` or `'error'`) sets what a build
+does when it cannot render the images for an RSS feed: fall back to the diagram's source, or fail.
+See the [kit's README][readme] for both.
+
 ## Validation
 
 `pnpm lint:markdown` already fails on a diagram that does not parse. The build can check each

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Move to astro-mermaid-kit 0.2.0: the `<MermaidDiagram>` source view is now drawn by Expressive
+  Code, matching the fences' frame, copy button and theme switching.
+
 ### Added
 
 - Starlight 0.43 documentation starter on Astro 7, with Mermaid diagrams drawn by
