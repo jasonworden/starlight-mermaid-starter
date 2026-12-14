@@ -1,0 +1,80 @@
+# AGENTS.md
+
+Guidance for AI agents and contributors working in this repository.
+
+## What this is
+
+`starlight-mermaid-starter` is a public GitHub template for Starlight documentation sites with
+Mermaid diagrams. It shows one setup: `mermaidKit()` from
+[astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit) at its defaults, which turns
+`mermaid` fences into captioned figures drawn in the browser, plus Mermaid validation and
+formatting in the lint and Prettier steps. It is a template, so keep it small and generic: no
+personal content, custom theme, analytics, blog, RSS, i18n, extra search provider or deploy
+configuration. Its sibling for plain Astro sites is
+[astro-mermaid-starter](https://github.com/jasonworden/astro-mermaid-starter).
+
+## Layout
+
+- `astro.config.ts`: Starlight and `mermaidKit()`, with the kit's `mermaidGrammar` in Starlight's
+  Expressive Code config. `site` is a placeholder for the owner to change.
+- `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).
+  `gallery.md` holds one diagram of each type.
+- `public/favicon.svg`: the favicon.
+- `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
+  tests in Chromium against `astro preview`, for what only runs in a browser.
+- `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
+
+There is no site code of its own (no components, layouts or scripts), so there are no unit tests.
+
+## Commands
+
+Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) and pnpm 10 are required;
+CI's `compat` job checks 22 and 24. typos, actionlint and zizmor are not on npm: `brew bundle`
+installs them from the `Brewfile`. Run `pnpm exec playwright install chromium` once for the browser
+tests.
+
+| Command                  | Purpose                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------- |
+| `pnpm dev`               | Dev server.                                                                                 |
+| `pnpm build`             | Build to `dist/`.                                                                           |
+| `pnpm format`            | Format everything, diagram source included.                                                 |
+| `pnpm lint`              | ESLint, markdownlint (with Mermaid validation), typos, knip, actionlint and zizmor.         |
+| `pnpm check`             | `astro check`.                                                                              |
+| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.                                              |
+| `pnpm test:e2e`          | Browser smoke tests (Playwright, Chromium) against `astro preview`; run `pnpm build` first. |
+| `pnpm verify`            | Everything CI runs. Run it before opening a PR.                                             |
+
+## Conventions
+
+- Run `pnpm verify` before a pull request. CI runs the same checks and `ci` is the required status
+  check.
+- Keep `mermaidKit()` at its defaults. The template shows the one-line setup; the Customizing page
+  shows the options and links to the kit's README instead of repeating it.
+- Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`). Do not add a second
+  validator. Markdown outside the folders in `.markdownlint-cli2.mjs` `globs` needs a glob added.
+- Do not hand-write diagram captions. The kit generates them; reword them with its `captions`
+  option.
+- Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
+- If the kit misbehaves, report it in the kit's repository rather than working around it here.
+- ESLint uses type-aware typescript-eslint rules. Fix a `no-floating-promises` or `no-unsafe-*`
+  report with a type or an `await` rather than disabling the rule.
+- Add a real word that typos flags to `[default.extend-words]` in `_typos.toml`.
+- Checks of built HTML and CSS go in `tests/build-output/`; checks that need scripts to run go in
+  `tests/e2e/`. Keep the browser suite a small smoke test in Chromium. The Playwright preview runs
+  on port 4391, away from the ports `astro dev` uses.
+- Workflow actions are pinned to commit SHAs with a version comment; Dependabot bumps both. The
+  versions of typos, actionlint and zizmor in `ci.yml` are bumped by hand. Shared setup (pnpm, Node
+  from `.node-version`, install) lives in `.github/actions/setup`.
+- knip fails on unused files, dependencies and exports: delete them.
+- Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
+  secrets to the repository.
+
+## Adding a diagram
+
+1. Add a fence with the `mermaid` language to a page in `src/content/docs/`.
+2. Run `pnpm format`, then `pnpm lint:markdown`. Fix any reported syntax error: it is reported with
+   line and column.
+3. Run `pnpm dev` and check the diagram in both themes, and that Enlarge and the source button
+   work.
+4. Run `pnpm verify`. If you added a diagram to the gallery, update the count in
+   `tests/build-output/figures.test.mjs` and `tests/e2e/diagrams.spec.ts`.
