@@ -39,7 +39,8 @@ It needs Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) 
 After creating your repository, replace the template's details with your own:
 
 - `astro.config.ts`: `site` is a placeholder, `https://example.com`. Set it to your site's address
-  before you deploy. Change the Starlight `title`, the GitHub link in `social` and the `sidebar`.
+  before you deploy. Change the Starlight `title`, the GitHub link in `social`, the `sidebar` and
+  the `description` passed to `starlightLlmsTxt()`.
 - `src/content/docs/`: the pages.
 - `package.json`: `name`, `version`, `description` and `repository`.
 - `LICENSE`: the copyright holder.
@@ -62,6 +63,8 @@ After creating your repository, replace the template's details with your own:
 - **Validation:** [`@mermaid-lint/markdownlint`](https://github.com/jasonworden/mermaid-lint) runs
   inside `markdownlint-cli2`, so a diagram with a syntax error fails the lint step. The kit's
   build-time validation is off; the Customizing page says how to turn it on.
+- **AI-readable docs:** [starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes
+  `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, with each diagram as its `mermaid` source.
 - **Formatting:** Prettier with `@mermaid-lint/prettier-plugin`, which lays out diagram source.
 - **Checks:** type-aware ESLint for the config and test files, `astro check`, build-output tests
   (Vitest) that inspect the built HTML and CSS, Playwright smoke tests in Chromium, a

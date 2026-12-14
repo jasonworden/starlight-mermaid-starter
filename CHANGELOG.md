@@ -27,5 +27,7 @@ All notable changes to this project are documented here. The format follows
 - GitHub Actions CI with a single required `ci` check, CodeQL, Dependabot, a Husky pre-commit hook
   with lint-staged, and issue and pull request templates.
 - README, contributor and agent docs, security policy and code of conduct.
+- `/llms.txt`, `/llms-full.txt` and `/llms-small.txt` for AI tools, written by starlight-llms-txt.
+  Each diagram comes out once, as its `mermaid` source, and heading anchor links are left out.
 
 [Unreleased]: https://github.com/jasonworden/starlight-mermaid-starter/commits/main
