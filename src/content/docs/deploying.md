@@ -23,11 +23,24 @@ Use the Node version in `.node-version`.
 
 `site` in `astro.config.ts` is a placeholder, `https://example.com`. Set it to the address the site
 is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
-sitemap, so a wrong value points search engines at the wrong address.
+sitemap, and the `llms.txt` files link to their siblings with it, so a wrong value points search
+engines and AI tools at the wrong address.
 
 If the site is served from a subpath, such as `https://example.github.io/my-docs/`, also set
 Astro's [`base`](https://docs.astro.build/en/reference/configuration-reference/#base) to that path
 (`'/my-docs'`).
+
+## Files for AI tools
+
+The build also writes three plain-text files for language models, following the
+[llms.txt](https://llmstxt.org/) convention:
+
+- `/llms.txt`: the site's title and description, with links to the other two.
+- `/llms-full.txt`: every page as Markdown, each diagram as its `mermaid` source.
+- `/llms-small.txt`: the same, without notes, tips and `<details>`, for small context windows.
+
+[starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes them. Change the
+description it uses with the `description` option in `astro.config.ts`.
 
 ## Host guides
 
