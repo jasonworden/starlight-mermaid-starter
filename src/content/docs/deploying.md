@@ -42,6 +42,12 @@ The build also writes three plain-text files for language models, following the
 [starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes them. Change the
 description it uses with the `description` option in `astro.config.ts`.
 
+Each diagram is in the page twice: `pre.mermaid`, which the browser draws, and the hidden source
+view. `customSelectors` in `astro.config.ts` leaves out `pre.mermaid`, so the source view is the copy
+that reaches the files. A diagram with no source view is left out of them: `lightbox: false` or
+`sourceView: false` in `mermaidKit()` does that to every diagram, and `lightbox={false}` or
+`sourceView={false}` on a `<MermaidDiagram>` to that one.
+
 ## Host guides
 
 Astro keeps a guide for each common host, with its own settings and any workflow it needs:

@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 - Move to astro-mermaid-kit 0.2.0: the `<MermaidDiagram>` source view is now drawn by Expressive
   Code, matching the fences' frame, copy button and theme switching.
+- Deploying and Writing diagrams say that turning off the lightbox or the source view leaves a
+  diagram out of the `llms.txt` files.
 
 ### Added
 
