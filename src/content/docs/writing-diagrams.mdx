@@ -50,8 +50,10 @@ export const steps = ['Draft', 'Review', 'Publish'];
 It makes the same figure as a fence, with the same caption and buttons, and its source view is
 drawn by Expressive Code exactly like the fence's code block above: the same frame, copy button and
 light and dark themes. Three props leave a part
-out of one diagram: `caption={false}`, `sourceView={false}` and `lightbox={false}`. The linters do
-not see the string, so a broken diagram in a component only shows up in the browser.
+out of one diagram: `caption={false}`, `sourceView={false}` and `lightbox={false}`. The last two
+also leave the diagram out of the `llms.txt` files: see
+[Deploying](../deploying/#files-for-ai-tools). The linters do not see the string, so a broken
+diagram in a component only shows up in the browser.
 
 ## Enlarge and the source view
 

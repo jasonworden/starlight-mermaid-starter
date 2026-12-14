@@ -26,7 +26,8 @@ export default defineConfig({
             all: [
               // Each diagram is in the page twice: drawn from `pre.mermaid`, and as highlighted
               // source in the hidden source view. Keep the source view, which comes out as a
-              // `mermaid` fence.
+              // `mermaid` fence. Keep the selector unnested: the plugin checks each element
+              // without its parents, so `.mermaid-figure > pre.mermaid` fails the build.
               'pre.mermaid',
               // The "Section titled" link beside each heading.
               '.sl-anchor-link',
