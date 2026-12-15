@@ -107,3 +107,39 @@ describe('the site theme', () => {
     );
   });
 });
+
+// Shiki's own Mermaid grammar leaves some diagram types in one colour; the kit's grammar adds
+// them. A `mermaid` fence inside a Markdown or MDX code block needs src/lib/mermaid-in-markdown.ts.
+describe('mermaid code', () => {
+  /** Each code block on a built page: its language and how many colours its tokens use. */
+  const codeBlocks = (page) =>
+    [...readBuilt(page).matchAll(/<pre data-language="([^"]+)"><code>(.*?)<\/code><\/pre>/gs)].map(
+      ([, language, code]) => ({
+        page,
+        language,
+        nestsMermaid: /`{3,}<\/span>[^`]*mermaid|`{3,}mermaid/.test(
+          code.replace(/<span[^>]*>/g, ''),
+        ),
+        colors: new Set([...code.matchAll(/--0:(#[0-9A-Fa-f]{6})/g)].map(([, color]) => color))
+          .size,
+      }),
+    );
+  const blocks = builtPages().flatMap(codeBlocks);
+
+  it('is highlighted in more than one colour in every `mermaid` code block', () => {
+    const mermaid = blocks.filter(({ language }) => language === 'mermaid');
+    // The gallery's 26 source views, and the home page's and Writing diagrams' on top.
+    expect(mermaid.length).toBeGreaterThan(26);
+    expect(mermaid.filter(({ colors }) => colors < 2)).toEqual([]);
+  });
+
+  it('is highlighted in a `mermaid` fence inside a Markdown or MDX code block', () => {
+    const nested = blocks.filter(
+      ({ language, nestsMermaid }) => ['md', 'mdx', 'markdown'].includes(language) && nestsMermaid,
+    );
+    // Two on Writing diagrams and the home page's lint example.
+    expect(nested.length).toBeGreaterThanOrEqual(3);
+    // The fence marks are one colour; a highlighted diagram adds at least two more.
+    expect(nested.filter(({ colors }) => colors < 3)).toEqual([]);
+  });
+});
