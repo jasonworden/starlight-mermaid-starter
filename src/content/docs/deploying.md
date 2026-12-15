@@ -21,8 +21,8 @@ Use the Node version in `.node-version`.
 
 ## Set `site`
 
-`site` in `astro.config.ts` is a placeholder, `https://example.com`. Set it to the address the site
-is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
+`site` in `astro.config.ts` is the template's demo address, `https://starlight.merfolkjs.com`. Set it
+to the address your site is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
 sitemap, and the `llms.txt` files link to their siblings with it, so a wrong value points search
 engines and AI tools at the wrong address.
 
@@ -47,6 +47,27 @@ view. `customSelectors` in `astro.config.ts` leaves out `pre.mermaid`, so the so
 that reaches the files. A diagram with no source view is left out of them: `lightbox: false` or
 `sourceView: false` in `mermaidKit()` does that to every diagram, and `lightbox={false}` or
 `sourceView={false}` on a `<MermaidDiagram>` to that one.
+
+## Choosing a setup
+
+Whatever reaches `main` gets deployed, so what matters is whether GitHub can stop a change that
+fails the template's `ci` workflow from reaching `main`.
+
+- **Public repository: let the host build from Git.** First require the `ci` check on `main` (a
+  branch protection rule or ruleset), so only changes that pass it can merge. Then a host that
+  builds from Git, such as Cloudflare Workers Builds, deploys each push to `main` with no token
+  stored anywhere.
+- **Private repository on GitHub Free: deploy from GitHub Actions, after `ci` passes.** GitHub Free
+  can't require checks on a private repository, so a host that builds from Git would publish
+  whatever lands on `main`, failing tests included. A workflow that deploys only after `ci`
+  succeeds is the one gate you have, and it needs the host's API token as a repository secret.
+
+Cloudflare Pages can also build from Git and needs no file in the repository, which suits a
+repository that must stay free of host config, such as a template: this template's demo at
+<https://starlight.merfolkjs.com> uses it. For your own site on Cloudflare, prefer Workers.
+
+For the reasoning behind these choices, see
+[Deploying an Astro Site to Cloudflare: Which Setup, and Why](https://jasonworden.com/blog/deploying-astro-to-cloudflare/).
 
 ## Host guides
 

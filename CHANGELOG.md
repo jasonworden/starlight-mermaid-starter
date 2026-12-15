@@ -12,9 +12,15 @@ All notable changes to this project are documented here. The format follows
   Code, matching the fences' frame, copy button and theme switching.
 - Deploying and Writing diagrams say that turning off the lightbox or the source view leaves a
   diagram out of the `llms.txt` files.
+- `site` is the live demo's address, `https://starlight.merfolkjs.com`, in place of the
+  `https://example.com` placeholder.
+- Deploying has a Choosing a setup section: require the `ci` check on `main` before a host builds
+  from Git, or deploy from GitHub Actions after `ci` on a private repository on GitHub Free.
 
 ### Added
 
+- A live demo at <https://starlight.merfolkjs.com>, built from `main` by Cloudflare Pages' Git
+  integration. The template still carries no deploy workflow or host configuration.
 - Starlight 0.43 documentation starter on Astro 7, with Mermaid diagrams drawn by
   astro-mermaid-kit 0.1 at its defaults: the `neutral` palette, captions, the Enlarge dialog and
   the source view, following Starlight's theme switch. The kit's Mermaid grammar is registered with
