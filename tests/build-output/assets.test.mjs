@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { neutral } from 'astro-mermaid-kit/palettes';
+import { roseTeal } from 'astro-mermaid-kit/palettes';
 import { builtPages, count, linkedCss, readBuilt } from './helpers.mjs';
 
 describe('kit stylesheet and palette', () => {
@@ -12,14 +12,14 @@ describe('kit stylesheet and palette', () => {
     expect(css).toMatch(/\.mermaid-lightbox/);
   });
 
-  it("writes the neutral palette's light values on :root", () => {
-    expect(css).toMatch(new RegExp(`:root\\{[^}]*--mermaid-node:${neutral.light.node}[;}]`, 'i'));
+  it("writes the rose-teal palette's light values on :root", () => {
+    expect(css).toMatch(new RegExp(`:root\\{[^}]*--mermaid-node:${roseTeal.light.node}[;}]`, 'i'));
   });
 
   it("writes the dark values under Starlight's dark theme selector", () => {
     expect(css).toMatch(
       new RegExp(
-        `html\\[data-theme=["']?dark["']?\\]\\{[^}]*--mermaid-node:${neutral.dark.node}[;}]`,
+        `html\\[data-theme=["']?dark["']?\\]\\{[^}]*--mermaid-node:${roseTeal.dark.node}[;}]`,
         'i',
       ),
     );
@@ -58,4 +58,51 @@ it('builds every page', () => {
     'index.html',
     'writing-diagrams/index.html',
   ]);
+});
+
+describe('the site theme', () => {
+  const html = readBuilt('index.html');
+
+  it('draws the wordmark in the header of every page', () => {
+    for (const page of builtPages()) {
+      expect(count(readBuilt(page), /<a [^>]*class="site-title[^"]*"/g), page).toBe(1);
+    }
+    expect(html).toMatch(/<span class="sr-only"[^>]*>Starlight Mermaid Starter<\/span>/);
+  });
+
+  it('puts the one-button theme switch and the credits footer on every page', () => {
+    for (const page of builtPages()) {
+      const built = readBuilt(page);
+      // In the header, and again in the mobile menu on a page that has a sidebar.
+      expect(count(built, /<theme-toggle[ >]/g), page).toBeGreaterThanOrEqual(1);
+      expect(count(built, /<starlight-theme-select/g), page).toBe(0);
+      const footer = /<div class="site-footer[^"]*"[^>]*>(.*?)<\/div>/s.exec(built)?.[1] ?? '';
+      const credits = [...footer.matchAll(/<a href="(https:\/\/[^"]+)"[^>]*>([^<]+)<\/a>/g)].map(
+        ([, , name]) => name,
+      );
+      expect(credits, page).toEqual([
+        'Astro',
+        'Starlight',
+        'Mermaid',
+        'mermaid-lint',
+        'astro-mermaid-kit',
+        'mermaid-lightbox',
+      ]);
+    }
+  });
+
+  it("draws the home page's own hero, with the heading's two decorated words", () => {
+    expect(count(html, /<h1 /g)).toBe(1);
+    expect(html).toMatch(/<h1 [^>]*>[^<]*<span class="accent">linted<\/span>/);
+    expect(html).toMatch(/<span class="zoom">zoomable<\/span>/);
+  });
+
+  it("sets the dark diagram page colour to the theme's dark page colour", () => {
+    const css = linkedCss(html);
+    const page = /--sl-color-black:\s*(#[0-9a-f]{6})/i.exec(css)?.[1];
+    expect(page).toBeDefined();
+    expect(css).toMatch(
+      new RegExp(`html\\[data-theme=["']?dark["']?\\]\\{[^}]*--mermaid-page:${page}[;}]`, 'i'),
+    );
+  });
 });

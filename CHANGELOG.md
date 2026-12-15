@@ -8,6 +8,20 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- A new look, shared with astro-mermaid-starter: a slate theme with a blue accent on top of
+  Starlight's (`src/styles/theme.css`), rounded headings and serif running text, a header wordmark
+  with each initial drawn as a small diagram, and a home page with its own hero, a tabbed diagram
+  to try, a picture of the lint step and three benefit cards. The Customizing page says how to
+  change or remove each part.
+- A one-button theme switch, a sun that turns into a moon, in place of Starlight's Dark, Light and
+  Auto menu. A visitor who never presses it still follows their system's setting.
+- A footer on every page under Starlight's own: a "Built with" line and the site's social links.
+- A new favicon: an S that ends in a star, the wordmark's first initial. The old one was
+  astro-mermaid-starter's A.
+- Diagrams use the kit's `rose-teal` palette in place of `neutral`, with the dark page colour set
+  to the theme's.
+- A diagram in a Starlight tab that is not showing is now drawn at its full size.
+
 - Move to astro-mermaid-kit 0.2.0: the `<MermaidDiagram>` source view is now drawn by Expressive
   Code, matching the fences' frame, copy button and theme switching.
 - Deploying and Writing diagrams say that turning off the lightbox or the source view leaves a

@@ -2,7 +2,13 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import mermaidKit from 'astro-mermaid-kit';
 import { mermaidGrammar } from 'astro-mermaid-kit/grammar';
+import { definePalette } from 'astro-mermaid-kit/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
+
+// The diagram colours: the kit's rose-teal preset, which sits with the logo's colours. `page` colours
+// pie slice gaps and git label backgrounds, so the dark one is set to this site's dark background,
+// `--sl-color-black` in src/styles/theme.css. Remove `palette` below for the kit's default, neutral.
+const palette = definePalette({ preset: 'rose-teal', dark: { page: '#0f172b' } });
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,10 +17,20 @@ export default defineConfig({
   site: 'https://starlight-starter.merfolkjs.com',
   integrations: [
     // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
-    // dark palette, with Enlarge and source buttons. Its defaults follow Starlight's theme switch.
-    mermaidKit(),
+    // dark palette, with Enlarge and source buttons. It follows Starlight's theme switch.
+    mermaidKit({ palette }),
     starlight({
       title: 'Starlight Mermaid Starter',
+      // The site's look: colours, fonts and small restyles of Starlight's own parts.
+      customCss: ['./src/styles/theme.css'],
+      // The header wordmark, the theme switch, the home page hero and the footer, in place of
+      // Starlight's.
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        Hero: './src/components/Hero.astro',
+        Footer: './src/components/Footer.astro',
+      },
       // Highlights Mermaid source, in the diagrams' source view and in `mermaid` code blocks.
       expressiveCode: { shiki: { langs: [mermaidGrammar] } },
       plugins: [
@@ -40,7 +56,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/jasonworden/starlight-mermaid-starter',
+          href: 'https://github.com/merfolk-js/starlight-mermaid-starter',
         },
       ],
       sidebar: [

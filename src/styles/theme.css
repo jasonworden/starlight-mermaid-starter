@@ -1,0 +1,153 @@
+/* The site's look, on top of Starlight's: a slate page, a blue accent, the logo's three colours,
+   rounded headings and serif running text. Loaded through `customCss` in astro.config.ts. To go
+   back to Starlight's own look, remove that line; the components in src/components/ still need
+   the `--logo-*` and `--font-*` variables below. */
+
+:root {
+  /* The logo's three colours, also used by the home page. The dark values; the light ones are
+     below. */
+  --logo-pink: #e58fb5;
+  --logo-green: #5dc49b;
+  --logo-amber: #e8b858;
+
+  --font-rounded: ui-rounded, 'SF Pro Rounded', 'Nunito', var(--sl-font-system);
+  /* Charter ships with macOS and iOS, so nothing is downloaded; other systems fall back. */
+  --font-serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+
+  /* Starlight's greys, as slate. `--sl-color-black` is the page, and the diagram palette's dark
+     `page` colour in astro.config.ts must stay equal to it. */
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #e2e8f0;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #56657b;
+  --sl-color-gray-5: #334155;
+  --sl-color-gray-6: #1a2438;
+  --sl-color-black: #0f172b;
+
+  --sl-color-accent-low: #172a54;
+  --sl-color-accent: #3b82f6;
+  --sl-color-accent-high: #8ec5ff;
+
+  --sl-color-bg-nav: color-mix(in srgb, var(--sl-color-black) 82%, transparent);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+  --sl-color-hairline: var(--sl-color-gray-6);
+}
+
+:root[data-theme='light'] {
+  --logo-pink: #e23d78;
+  --logo-green: #0e9f8e;
+  --logo-amber: #f08c00;
+
+  --sl-color-white: #0f172a;
+  --sl-color-gray-1: #1e293b;
+  --sl-color-gray-2: #334155;
+  --sl-color-gray-3: #475569;
+  --sl-color-gray-4: #7c8aa0;
+  --sl-color-gray-5: #cbd5e1;
+  --sl-color-gray-6: #e8edf4;
+  --sl-color-gray-7: #f8fafc;
+  --sl-color-black: #fff;
+
+  --sl-color-accent-low: #dbeafe;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #1e3a8a;
+
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+  --sl-color-hairline: var(--sl-color-gray-6);
+}
+
+/* The header lets the page show through, blurred. */
+header.header {
+  backdrop-filter: blur(12px);
+}
+
+/* Headings, in the logo's rounded face where the system has one. */
+h1,
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+  font-family: var(--font-rounded);
+  letter-spacing: -0.01em;
+}
+
+/* Running text is serif. Diagrams, captions, tabs, cards and anything marked `not-content` keep
+   the sans face. */
+.sl-markdown-content
+  :is(p, li, blockquote, dd, td):not(
+    .mermaid-caption,
+    pre.mermaid *,
+    .not-content *,
+    starlight-tabs [role='tablist'] *,
+    .sl-link-card *
+  ) {
+  font-family: var(--font-serif);
+  font-size: 1.0625em;
+}
+.sl-markdown-content :is(li, blockquote, td) :is(p, li) {
+  font-size: 1em;
+}
+
+/* Inline code: a dotted outline in place of a filled chip. */
+.sl-markdown-content :not(pre) > code:not(.not-content *),
+.mermaid-caption code {
+  border: 1px dotted var(--sl-color-gray-3);
+  border-radius: 2px;
+  padding: 0 0.2em;
+  background: none;
+}
+
+/* Links: a quieter underline that fills in under the pointer. */
+.sl-markdown-content a:not(.not-content *, .sl-link-button, .sl-link-card *) {
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content a:not(.not-content *, .sl-link-button, .sl-link-card *):hover {
+  text-decoration-color: currentcolor;
+}
+
+/* The sidebar's current page: a soft pill, in place of Starlight's solid one. */
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover,
+nav.sidebar a[aria-current='page']:focus {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+nav.sidebar a {
+  border-radius: 0.5rem;
+}
+
+/* Diagram figures sit on a card. */
+.sl-markdown-content .mermaid-figure {
+  padding: 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.75rem;
+}
+
+/* Cards and tabs take the rounder corners of the home page. */
+.sl-link-card,
+.card {
+  border-radius: 0.75rem;
+}
+.sl-link-card:hover {
+  border-color: var(--sl-color-text-accent);
+}
+
+/* Section headings on the home page are small labels over each block. */
+[data-has-hero] .sl-markdown-content > h2,
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper > h2 {
+  font-size: var(--sl-text-xl);
+}
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper {
+  margin-top: 3rem;
+}
+
+/* A diagram in a tab that is not showing still needs a size to be drawn at, so such a tab is laid
+   out at no height instead of being removed. */
+starlight-tabs [role='tabpanel'][hidden]:has(pre.mermaid) {
+  display: block;
+  visibility: hidden;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}

@@ -6,10 +6,10 @@ Guidance for AI agents and contributors working in this repository.
 
 `starlight-mermaid-starter` is a public GitHub template for Starlight documentation sites with
 Mermaid diagrams. It shows one setup: `mermaidKit()` from
-[astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit) at its defaults, which turns
+[astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit), which turns
 `mermaid` fences into captioned figures drawn in the browser, plus Mermaid validation and
 formatting in the lint and Prettier steps. It is a template, so keep it small and generic: no
-personal content, custom theme, analytics, blog, RSS, i18n, extra search provider or deploy
+personal content, analytics, blog, RSS, i18n, extra search provider or deploy
 configuration. Its sibling for plain Astro sites is
 [astro-mermaid-starter](https://github.com/jasonworden/astro-mermaid-starter).
 
@@ -21,12 +21,22 @@ configuration. Its sibling for plain Astro sites is
   `pre.mermaid` and Starlight's heading anchors, so each diagram comes out once, as its source.
 - `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).
   `gallery.md` holds one diagram of each type.
-- `public/favicon.svg`: the favicon.
+- `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
+  colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
+  small restyles of Starlight's own parts. Its dark `--sl-color-black` and the palette's dark
+  `page` colour in `astro.config.ts` must stay equal.
+- `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
+  `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
+  (Starlight's footer plus a "Built with" line) replace Starlight's through `components` in
+  `astro.config.ts`.
+  `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
+- `public/favicon.svg`: the favicon, the wordmark's first initial.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
-There is no site code of its own (no components, layouts or scripts), so there are no unit tests.
+The components are markup and CSS; the one script, the theme switch's, is covered by the browser
+tests. There are no unit tests.
 
 ## Commands
 
@@ -50,7 +60,7 @@ tests.
 
 - Run `pnpm verify` before a pull request. CI runs the same checks and `ci` is the required status
   check.
-- Keep `mermaidKit()` at its defaults. The template shows the one-line setup; the Customizing page
+- Keep `mermaidKit()` to its `palette` option. The template shows the short setup; the Customizing page
   shows the options and links to the kit's README instead of repeating it.
 - Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`). Do not add a second
   validator. Markdown outside the folders in `.markdownlint-cli2.mjs` `globs` needs a glob added.
