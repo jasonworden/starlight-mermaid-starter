@@ -1,6 +1,10 @@
 ---
 // A Markdown file with one bad diagram line, beside what `pnpm lint` prints for it. Used on the
-// home page. It is a picture of the lint step, not a run of it: the text below is fixed.
+// home page. It is a picture of the lint step, not a run of it: the text below is fixed. The file
+// is an ordinary code block, drawn by Expressive Code like every other on the site, so its diagram
+// is highlighted as Mermaid.
+import { Code } from '@astrojs/starlight/components';
+
 const file = 'docs/publishing.md';
 const lines = [
   '## How a page ships',
@@ -18,18 +22,9 @@ const badLine = 7;
 ---
 
 <div class="lint-demo not-content">
-  <section class="pane">
+  <section class="pane file">
     <header><span>You write</span><code>{file}</code></header>
-    <ol class="code">
-      {
-        lines.map((line, i) => (
-          <li class:list={{ bad: i + 1 === badLine }}>
-            <span class="n">{i + 1}</span>
-            <span>{line}</span>
-          </li>
-        ))
-      }
-    </ol>
+    <Code code={lines.join('\n')} lang="md" mark={badLine} frame="none" />
   </section>
   <section class="pane">
     <header><span>The lint step says</span></header>
@@ -90,23 +85,41 @@ const badLine = 7;
     font-size: var(--sl-text-xs);
     line-height: 1.7;
   }
-  .code li,
   .code p {
     padding-inline: 1rem;
-    border-inline-start: 3px solid transparent;
     white-space: pre;
   }
-  .n {
-    display: inline-block;
+
+  /* The file is an Expressive Code block: drop its own frame, since the pane has one, number its
+     lines for the lint step's `7:8` to point at, and mark the bad line in the logo's pink. */
+  .file :global(.expressive-code) {
+    --ec-brdWd: 0;
+    --ec-brdRad: 0;
+    --ec-frm-edBg: transparent;
+    --ec-frm-frameBoxShdCssVal: none;
+    --ec-codePadBlk: 0.75rem;
+    --ec-codePadInl: 2.75rem;
+    --ec-codeFontSize: var(--sl-text-xs);
+    --ec-tm-markBg: color-mix(in srgb, var(--logo-pink) 18%, transparent);
+    --ec-tm-markBrdCol: var(--logo-pink);
+    margin: 0;
+  }
+  .file :global(.expressive-code pre) {
+    counter-reset: line;
+  }
+  .file :global(.expressive-code .ec-line) {
+    position: relative;
+  }
+  /* In the line's own padding, since Expressive Code draws on the code's `::before` itself. */
+  .file :global(.expressive-code .ec-line)::before {
+    counter-increment: line;
+    content: counter(line);
+    position: absolute;
+    inset-inline-start: 0.75rem;
     width: 1.25rem;
-    margin-inline-end: 0.75rem;
-    color: var(--sl-color-gray-4);
+    color: var(--sl-color-gray-3);
     text-align: end;
     user-select: none;
-  }
-  .bad {
-    border-inline-start-color: var(--logo-pink);
-    background: color-mix(in srgb, var(--logo-pink) 16%, transparent);
   }
   .prompt {
     color: var(--logo-green);

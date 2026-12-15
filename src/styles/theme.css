@@ -96,6 +96,12 @@ h1,
   background: none;
 }
 
+/* In a heading the outline would be a box around large type, so code there is plain. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > code {
+  border: 0;
+  padding: 0;
+}
+
 /* Links: a quieter underline that fills in under the pointer. */
 .sl-markdown-content a:not(.not-content *, .sl-link-button, .sl-link-card *) {
   text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);

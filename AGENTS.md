@@ -30,6 +30,8 @@ configuration. Its sibling for plain Astro sites is
   (Starlight's footer plus a "Built with" line) replace Starlight's through `components` in
   `astro.config.ts`.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
+- `src/lib/mermaid-in-markdown.ts`: a grammar injection, registered with Expressive Code beside the
+  kit's Mermaid grammar, that highlights a `mermaid` fence inside a Markdown or MDX code block.
 - `public/favicon.svg`: the favicon, the wordmark's first initial.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
