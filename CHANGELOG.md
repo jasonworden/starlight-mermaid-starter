@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
   diagram out of the `llms.txt` files.
 - `site` is the live demo's address, `https://starlight.merfolkjs.com`, in place of the
   `https://example.com` placeholder.
+- Deploying has a Choosing a setup section: require the `ci` check on `main` before a host builds
+  from Git, or deploy from GitHub Actions after `ci` on a private repository on GitHub Free.
 
 ### Added
 

@@ -48,6 +48,27 @@ that reaches the files. A diagram with no source view is left out of them: `ligh
 `sourceView: false` in `mermaidKit()` does that to every diagram, and `lightbox={false}` or
 `sourceView={false}` on a `<MermaidDiagram>` to that one.
 
+## Choosing a setup
+
+Whatever reaches `main` gets deployed, so what matters is whether GitHub can stop a change that
+fails the template's `ci` workflow from reaching `main`.
+
+- **Public repository: let the host build from Git.** First require the `ci` check on `main` (a
+  branch protection rule or ruleset), so only changes that pass it can merge. Then a host that
+  builds from Git, such as Cloudflare Workers Builds, deploys each push to `main` with no token
+  stored anywhere.
+- **Private repository on GitHub Free: deploy from GitHub Actions, after `ci` passes.** GitHub Free
+  can't require checks on a private repository, so a host that builds from Git would publish
+  whatever lands on `main`, failing tests included. A workflow that deploys only after `ci`
+  succeeds is the one gate you have, and it needs the host's API token as a repository secret.
+
+Cloudflare Pages can also build from Git and needs no file in the repository, which suits a
+repository that must stay free of host config, such as a template: this template's demo at
+<https://starlight.merfolkjs.com> uses it. For your own site on Cloudflare, prefer Workers.
+
+For the reasoning behind these choices, see
+[Deploying an Astro Site to Cloudflare: Which Setup, and Why](https://jasonworden.com/blog/deploying-astro-to-cloudflare/).
+
 ## Host guides
 
 Astro keeps a guide for each common host, with its own settings and any workflow it needs:
