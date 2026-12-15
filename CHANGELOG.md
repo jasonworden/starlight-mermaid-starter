@@ -39,6 +39,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- An `llms.txt` button in the header, on every page and in the phone menu, leading to a new Use
+  with AI tools page that lists the `llms.txt` files and what each holds. The Deploying page's
+  section on those files moves there.
 - A live demo at <https://starlight-starter.merfolkjs.com>, built from `main` by Cloudflare Pages' Git
   integration. The template still carries no deploy workflow or host configuration.
 - Starlight 0.43 documentation starter on Astro 7, with Mermaid diagrams drawn by

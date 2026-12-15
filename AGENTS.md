@@ -28,7 +28,8 @@ configuration. Its sibling for plain Astro sites is
 - `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
   `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
   (Starlight's footer plus a "Built with" line) replace Starlight's through `components` in
-  `astro.config.ts`.
+  `astro.config.ts`. `SocialIcons.astro` puts an `llms.txt` button before Starlight's social links;
+  it leads to `src/content/docs/ai-tools.md`, which lists the `llms.txt` files.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
 - `public/favicon.svg`: the favicon, the wordmark's first initial.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke

@@ -31,3 +31,18 @@ describe('llms.txt files', () => {
     });
   }
 });
+
+describe('llms.txt link', () => {
+  it('puts the llms.txt button in the header of every page, leading to Use with AI tools', () => {
+    for (const page of ['index.html', 'getting-started/index.html', 'gallery/index.html']) {
+      expect(readBuilt(page)).toMatch(/<a href="\/ai-tools\/" class="llms-link[^"]*"/);
+    }
+  });
+
+  it('lists the three files on the Use with AI tools page', () => {
+    const page = readBuilt('ai-tools/index.html');
+    for (const file of ['llms.txt', 'llms-full.txt', 'llms-small.txt']) {
+      expect(page).toContain(`href="../${file}"`);
+    }
+  });
+});

@@ -51,6 +51,7 @@ describe.each(['deploying/index.html', '404.html'])('%s, a page without a diagra
 it('builds every page', () => {
   expect(builtPages()).toEqual([
     '404.html',
+    'ai-tools/index.html',
     'customizing/index.html',
     'deploying/index.html',
     'gallery/index.html',
