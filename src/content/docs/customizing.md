@@ -35,6 +35,11 @@ light and dark, in place of Starlight's Dark, Light and Auto menu. The footer is
 links from `astro.config.ts`. Edit the `builtWith` list there to credit what your site uses. Remove
 either name from `components` for Starlight's own.
 
+On a phone, Starlight's menu is the sidebar, so the home page and the 404 page, which have no
+sidebar, would have no menu. `src/components/Header.astro` gives them one: the sidebar's links,
+then the `llms.txt` button and the theme switch, pinned to the bottom of the menu as on the docs
+pages. Remove `Header` from `components` to leave those pages without a phone menu.
+
 ## Logo and favicon
 
 The header wordmark spells "Starlight Mermaid Starter", so replace it in your own site.

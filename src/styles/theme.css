@@ -170,3 +170,30 @@ starlight-tabs [role='tabpanel'][hidden]:has(pre.mermaid) {
   margin: 0;
   overflow: hidden;
 }
+
+/* On a phone, the menu's bottom row (the llms.txt button and the theme switch) stays pinned to
+   the bottom of the pane instead of coming after the whole sidebar, on the docs pages' menu and on
+   the home page's (Header.astro). Starlight wraps the row in a div in the docs pages' menu; the
+   home page's has it bare. GitHub leaves the row: the footer has it on every page. */
+@media (max-width: 49.99rem) {
+  .sidebar-content > :has(> .mobile-preferences),
+  .menu-content > .mobile-preferences {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-top: auto;
+    background-color: var(--sl-color-black);
+  }
+  /* One centred row, with room below for a phone's home bar. Starlight pads the buttons' wrapper
+     and not the theme switch, which then sits high. */
+  .mobile-preferences {
+    align-items: center;
+    padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .mobile-preferences > .social-icons {
+    padding-block: 0;
+  }
+  .mobile-preferences .social-icons > a:not(.llms-link) {
+    display: none;
+  }
+}

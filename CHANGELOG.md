@@ -46,6 +46,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A phone menu on the home page and the 404 page, which have no sidebar and so had no menu on a
+  phone: the sidebar's links, then the `llms.txt` button and the theme switch
+  (`src/components/Header.astro`). On every page, the menu's bottom row is pinned to the bottom of
+  the pane, and GitHub leaves it for the footer.
 - An `llms.txt` button in the header, on every page and in the phone menu, leading to a new Use
   with AI tools page that lists the `llms.txt` files and what each holds. The Deploying page's
   section on those files moves there.
