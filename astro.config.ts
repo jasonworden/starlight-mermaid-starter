@@ -8,7 +8,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 export default defineConfig({
   // The template's live demo. Change it to the address your site is served from. See the Deploying
   // page.
-  site: 'https://starlight.merfolkjs.com',
+  site: 'https://starlight-starter.merfolkjs.com',
   integrations: [
     // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
     // dark palette, with Enlarge and source buttons. Its defaults follow Starlight's theme switch.
