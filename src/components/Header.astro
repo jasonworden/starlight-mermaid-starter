@@ -1,0 +1,116 @@
+---
+// Starlight's header, plus a phone menu on the pages with no sidebar: the home page and the 404
+// page. Starlight's phone menu is the sidebar, so those pages had none, and Starlight hides the
+// header's right side on a phone (the llms.txt button, GitHub and the theme switch). Here they
+// get a menu button and a pane like the docs pages' menu: the sidebar's links, then Starlight's
+// mobile menu footer. Like Starlight's, it opens and closes with the popover API, with no script.
+//
+// To drop it, remove `Header` from `components` in astro.config.ts and delete this file.
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import Default from '@astrojs/starlight/components/Header.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const { hasSidebar, sidebar } = Astro.locals.starlightRoute;
+const menuLabel = Astro.locals.t('menuButton.accessibleLabel');
+---
+
+<Default />
+{
+  !hasSidebar && (
+    <>
+      <button popovertarget="site-menu" class="menu-button sl-flex md:sl-hidden print:hidden">
+        <Icon name="bars" class="open-menu" />
+        <Icon name="close" class="close-menu" />
+        <span class="sr-only">{menuLabel}</span>
+      </button>
+      <nav
+        popover=""
+        id="site-menu"
+        class="menu-pane md:sl-hidden print:hidden"
+        aria-label={menuLabel}
+      >
+        <div class="menu-content sl-flex">
+          <SidebarSublist sublist={sidebar} />
+          <MobileMenuFooter />
+        </div>
+      </nav>
+    </>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    /* Starlight's menu button (MobileMenuToggle.astro), in the same place. */
+    .menu-button {
+      position: fixed;
+      top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+      inset-inline-end: var(--sl-nav-pad-x);
+      z-index: var(--sl-z-index-navbar);
+      border: 0;
+      border-radius: 50%;
+      width: var(--sl-menu-button-size);
+      height: var(--sl-menu-button-size);
+      padding: 0.5rem;
+      background-color: var(--sl-color-white);
+      color: var(--sl-color-black);
+      box-shadow: var(--sl-shadow-md);
+      cursor: pointer;
+    }
+    .menu-button:has(~ :popover-open) {
+      background-color: var(--sl-color-gray-2);
+      box-shadow: none;
+    }
+    .menu-button:has(~ :popover-open) .open-menu,
+    .menu-button:not(:has(~ :popover-open)) .close-menu {
+      display: none;
+    }
+    :global([data-theme='light']) .menu-button {
+      background-color: var(--sl-color-black);
+      color: var(--sl-color-white);
+    }
+    :global([data-theme='light']) .menu-button:has(~ :popover-open) {
+      background-color: var(--sl-color-gray-5);
+    }
+
+    /* Starlight's sidebar pane (PageFrame.astro), as it is on a phone. */
+    .menu-pane {
+      border: unset;
+      padding: unset;
+      height: unset;
+      color: unset;
+      position: fixed;
+      z-index: var(--sl-z-index-menu);
+      inset-block: var(--sl-nav-height) 0;
+      inset-inline-start: 0;
+      width: 100%;
+      background-color: var(--sl-color-black);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    .menu-content {
+      height: 100%;
+      min-height: max-content;
+      padding: 1rem var(--sl-sidebar-pad-x) 0;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+</style>
+
+<style is:global>
+  @layer starlight.core {
+    /* Room for the button, as Starlight makes on pages with a sidebar. Only the outer <header>:
+       the default Header's own wrapper is also `.header`. */
+    @media (max-width: 49.99rem) {
+      :root:not([data-has-sidebar]) header.header {
+        padding-inline-end: calc(
+          var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
+        );
+      }
+    }
+    body:has(#site-menu:popover-open) {
+      overflow: hidden;
+    }
+  }
+</style>

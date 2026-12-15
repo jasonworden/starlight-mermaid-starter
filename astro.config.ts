@@ -25,8 +25,10 @@ export default defineConfig({
       // The site's look: colours, fonts and small restyles of Starlight's own parts.
       customCss: ['./src/styles/theme.css'],
       // The header wordmark, the theme switch, the home page hero and the footer, in place of
-      // Starlight's, and an `llms.txt` button before the social links.
+      // Starlight's, an `llms.txt` button before the social links, and a phone menu on the pages
+      // with no sidebar.
       components: {
+        Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
         Hero: './src/components/Hero.astro',
