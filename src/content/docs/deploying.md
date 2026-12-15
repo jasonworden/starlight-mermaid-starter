@@ -21,8 +21,8 @@ Use the Node version in `.node-version`.
 
 ## Set `site`
 
-`site` in `astro.config.ts` is a placeholder, `https://example.com`. Set it to the address the site
-is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
+`site` in `astro.config.ts` is the template's demo address, `https://starlight.merfolkjs.com`. Set it
+to the address your site is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
 sitemap, and the `llms.txt` files link to their siblings with it, so a wrong value points search
 engines and AI tools at the wrong address.
 

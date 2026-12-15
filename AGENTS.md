@@ -16,7 +16,7 @@ configuration. Its sibling for plain Astro sites is
 ## Layout
 
 - `astro.config.ts`: Starlight and `mermaidKit()`, with the kit's `mermaidGrammar` in Starlight's
-  Expressive Code config. `site` is a placeholder for the owner to change.
+  Expressive Code config. `site` is the address of the template's live demo, for the owner to change.
   `starlightLlmsTxt()` writes the `llms.txt` files; its `customSelectors` drop the kit's drawn
   `pre.mermaid` and Starlight's heading anchors, so each diagram comes out once, as its source.
 - `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).

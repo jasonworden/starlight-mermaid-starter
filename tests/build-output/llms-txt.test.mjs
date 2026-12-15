@@ -5,8 +5,8 @@ describe('llms.txt files', () => {
   it('links the full and abridged sets from llms.txt with absolute URLs', () => {
     const index = readBuilt('llms.txt');
     expect(index).toMatch(/^# Starlight Mermaid Starter\n\n> /);
-    expect(index).toContain('(https://example.com/llms-full.txt)');
-    expect(index).toContain('(https://example.com/llms-small.txt)');
+    expect(index).toContain('(https://starlight.merfolkjs.com/llms-full.txt)');
+    expect(index).toContain('(https://starlight.merfolkjs.com/llms-small.txt)');
   });
 
   for (const file of ['llms-full.txt', 'llms-small.txt']) {
