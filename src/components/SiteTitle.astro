@@ -1,0 +1,104 @@
+---
+// The header wordmark, in place of Starlight's plain site title: "Starlight Mermaid Starter" with
+// each initial drawn as a small diagram (edges and nodes) and the rest of each word as live text.
+// The drawing is in src/lib/logo.ts. It spells this template's name, so a site built from it
+// should swap it out: see "Logo and favicon" on the Customizing page.
+import { LOGO_WORDS } from '../lib/logo';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title" translate="no">
+  <span class="sr-only">{siteTitle}</span>
+  <span aria-hidden="true" class="words">
+    {
+      LOGO_WORDS.map(({ viewBox, shapes, rest }) => (
+        <span class="word">
+          <svg viewBox={viewBox} focusable="false">
+            {shapes.map(({ tag: Tag, attrs, stroke, fill }) => (
+              <Tag {...attrs} class:list={[fill && `f-${fill}`, stroke && `s-${stroke}`]} />
+            ))}
+          </svg>
+          {rest}
+        </span>
+      ))
+    }
+  </span>
+</a>
+
+<style>
+  .site-title {
+    min-width: 0;
+    color: var(--sl-color-white);
+    /* A rounded face where the system has one, to match the round stroke ends. */
+    font-family: var(--font-rounded);
+    font-size: var(--sl-text-h4);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .words {
+    display: inline-flex;
+    gap: 0.42em;
+  }
+
+  .word {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  /* The drawing is 58 units tall for a 50-unit font, with the baseline 7 units above its bottom
+     edge. */
+  svg {
+    height: 1.16em;
+    margin-right: 0.04em;
+    translate: 0 0.14em;
+    transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .site-title:hover .word:nth-child(odd) svg {
+    rotate: -8deg;
+  }
+
+  .site-title:hover .word:nth-child(even) svg {
+    rotate: 8deg;
+  }
+
+  /* On a narrow screen the search and menu buttons need the room. */
+  @media (width < 50rem) {
+    .site-title {
+      font-size: var(--sl-text-base);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+
+  .s-pink {
+    stroke: var(--logo-pink);
+  }
+
+  .s-green {
+    stroke: var(--logo-green);
+  }
+
+  .s-amber {
+    stroke: var(--logo-amber);
+  }
+
+  .f-pink {
+    fill: var(--logo-pink);
+  }
+
+  .f-green {
+    fill: var(--logo-green);
+  }
+
+  .f-amber {
+    fill: var(--logo-amber);
+  }
+</style>

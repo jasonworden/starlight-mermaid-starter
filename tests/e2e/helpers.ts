@@ -10,13 +10,16 @@ export function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** Waits until every `pre.mermaid` on the page holds a drawn `<svg>`, and returns how many. */
+/**
+ * Waits until every `pre.mermaid` on the page holds a drawn `<svg>`, and returns how many. A
+ * diagram in a tab that is not showing counts: it is drawn, and seen once its tab is opened.
+ */
 export async function expectDiagramsDrawn(page: Page): Promise<number> {
   const diagrams = page.locator('pre.mermaid');
   const count = await diagrams.count();
   expect(count, 'page has diagrams').toBeGreaterThan(0);
   for (let i = 0; i < count; i++) {
-    await expect(diagrams.nth(i).locator(':scope > svg')).toBeVisible();
+    await expect(diagrams.nth(i).locator(':scope > svg')).toBeAttached();
   }
   return count;
 }

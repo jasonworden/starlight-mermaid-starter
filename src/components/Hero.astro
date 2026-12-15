@@ -1,0 +1,329 @@
+---
+// The home page hero, in place of Starlight's: a small label and link, the heading with a wavy
+// accent, the tagline, the action buttons and a drawing of a small diagram in the logo's colours,
+// over a dotted backdrop. Everything it says comes from the page's `hero` frontmatter
+// (src/content/docs/index.mdx); its `heroWords` names the two words of the heading to decorate.
+//
+// To go back to Starlight's hero, remove `Hero` from `components` in astro.config.ts and delete
+// this file.
+import { LinkButton } from '@astrojs/starlight/components';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const { eyebrow, heroWords = {} } = data;
+
+// The heading, with each decorated word in a span. The frontmatter keeps the heading as plain text,
+// which is what the llms.txt files print.
+const wrap = (html: string, word: string | undefined, name: string) =>
+  word ? html.replace(word, `<span class="${name}">${word}</span>`) : html;
+const heading = wrap(wrap(title, heroWords.wavy, 'accent'), heroWords.zoom, 'zoom');
+---
+
+<div class="home-hero not-content">
+  <div class="copy">
+    {
+      eyebrow && (
+        <p class="eyebrow">
+          <span class="badge">{eyebrow.label}</span>
+          <a href={eyebrow.link}>
+            {eyebrow.text}{' '}
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )
+    }
+    <h1 id="_top" data-page-title set:html={heading} />
+    {tagline && <p class="tagline" set:html={tagline} />}
+    {
+      actions.length > 0 && (
+        <div class="actions">
+          {actions.map(({ attrs = {}, icon, link: href, text, variant }) => (
+            <LinkButton {href} {variant} icon={icon?.name} {...attrs}>
+              {text}
+            </LinkButton>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <!-- A write, check, read diagram under a few stars: a node of text, an Enlarge diamond and a
+       linted (ticked) circle. Decoration only. -->
+  <svg class="art" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path class="s-pink" d="M150 70H236"></path>
+      <path class="s-green" d="M236 120 150 212"></path>
+      <path class="s-muted dotted" d="M262 150 290 214"></path>
+    </g>
+    <rect class="f-green" x="40" y="40" width="116" height="60" rx="14"></rect>
+    <path class="glyph" d="M62 62h72M62 80h44"></path>
+    <rect
+      class="f-amber"
+      x="200"
+      y="50"
+      width="72"
+      height="72"
+      rx="10"
+      transform="rotate(45 236 86)"></rect>
+    <path class="glyph" d="M240 70h12v12M232 102h-12V90M252 70l-13 13M220 102l13-13"></path>
+    <circle class="f-pink" cx="132" cy="226" r="42"></circle>
+    <path class="glyph" d="M114 227l13 13 24-27"></path>
+    <rect class="s-muted pill" x="246" y="216" width="100" height="46" rx="23"></rect>
+    <path class="s-muted" d="M272 239h48"></path>
+    <path class="s-pink thin" d="M24 268q7-8 14 0t14 0 14 0 14 0"></path>
+    <path class="star f-amber twinkle" d="M322 14 327 31 344 36 327 41 322 58 317 41 300 36 317 31Z"
+    ></path>
+    <path
+      class="star f-pink twinkle late"
+      d="M52 136 55.5 146.5 66 150 55.5 153.5 52 164 48.5 153.5 38 150 48.5 146.5Z"></path>
+    <path
+      class="star f-green twinkle later"
+      d="M204 256 207 265 216 268 207 271 204 280 201 271 192 268 201 265Z"></path>
+    <circle class="f-muted" cx="296" cy="84" r="3"></circle>
+    <circle class="f-muted" cx="22" cy="206" r="2.5"></circle>
+    <circle class="f-muted" cx="336" cy="150" r="2.5"></circle>
+  </svg>
+</div>
+
+<style>
+  .home-hero {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 2rem 3rem;
+    --hero-ink: var(--sl-color-black);
+  }
+  @media (width >= 64rem) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      padding-block: 4rem 4.5rem;
+    }
+  }
+  /* A grid of dots behind the hero that fades out toward its edges. */
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 -1rem;
+    z-index: -1;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--sl-color-white) 22%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 1.5rem 1.5rem;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+  }
+
+  /* A small label and a text link, above the heading. */
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .badge {
+    color: var(--logo-green);
+    font-size: var(--sl-text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .eyebrow a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+    text-underline-offset: 0.25em;
+  }
+  .eyebrow a:hover {
+    text-decoration-color: currentcolor;
+  }
+  .eyebrow a span {
+    display: inline-block;
+    transition: translate 0.15s;
+  }
+  .eyebrow a:hover span {
+    translate: 0.2em 0;
+  }
+
+  h1 {
+    color: var(--sl-color-white);
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .tagline {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    color: var(--sl-color-gray-2);
+    font-family: var(--font-serif);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .actions :global(.sl-link-button) {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* The wavy line a linter draws under a mistake. It is a wave cut out of a pink bar, so it can
+     be drawn in from the left when the page loads. */
+  h1 :global(.accent) {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+  }
+  h1 :global(.accent)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.2em;
+    height: 0.17em;
+    background: var(--logo-pink);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q5 -2.5 10 4T20 4' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E")
+      left center / 0.4em 100% repeat-x;
+    animation: hero-squiggle 0.6s 0.25s ease-out backwards;
+  }
+
+  /* "zoomable" sits between the two corner marks of the Enlarge icon. It zooms in once when the
+     page loads, after the wavy line is drawn, and again under the pointer. */
+  h1 :global(.zoom) {
+    position: relative;
+    display: inline-block;
+    margin-inline: 0.14em 0.2em;
+    line-height: 1;
+    transform-origin: 0% 80%;
+    cursor: zoom-in;
+    transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: hero-zoom 0.7s 0.85s ease-in-out;
+  }
+  h1 :global(.zoom)::before,
+  h1 :global(.zoom)::after {
+    content: '';
+    position: absolute;
+    width: 0.18em;
+    height: 0.18em;
+    border: 0.07em solid var(--logo-amber);
+    transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  h1 :global(.zoom)::before {
+    top: 0.14em;
+    right: -0.22em;
+    border-width: 0.07em 0.07em 0 0;
+  }
+  h1 :global(.zoom)::after {
+    bottom: -0.04em;
+    left: -0.22em;
+    border-width: 0 0 0.07em 0.07em;
+  }
+  h1 :global(.zoom):hover {
+    scale: 1.14;
+  }
+  h1 :global(.zoom):hover::before {
+    translate: 0.08em -0.08em;
+  }
+  h1 :global(.zoom):hover::after {
+    translate: -0.08em 0.08em;
+  }
+  @keyframes hero-squiggle {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  /* A pop from full size and back, so the word never waits shrunk. */
+  @keyframes hero-zoom {
+    40% {
+      scale: 1.16;
+    }
+  }
+  @keyframes hero-twinkle {
+    50% {
+      scale: 0.7;
+      opacity: 0.55;
+    }
+  }
+
+  .art {
+    display: none;
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (width >= 64rem) {
+    .art {
+      display: block;
+    }
+  }
+  .glyph {
+    stroke: var(--hero-ink);
+    stroke-width: 7;
+  }
+  .f-pink {
+    fill: var(--logo-pink);
+  }
+  .f-green {
+    fill: var(--logo-green);
+  }
+  .f-amber {
+    fill: var(--logo-amber);
+  }
+  .f-muted {
+    fill: var(--sl-color-gray-4);
+  }
+  .s-pink {
+    stroke: var(--logo-pink);
+  }
+  .s-green {
+    stroke: var(--logo-green);
+  }
+  .s-muted {
+    stroke: var(--sl-color-gray-4);
+  }
+  .pill {
+    stroke-width: 7;
+  }
+  .thin {
+    stroke-width: 4;
+  }
+  .dotted {
+    stroke-dasharray: 0.1 18;
+  }
+  .twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-twinkle 3.6s ease-in-out infinite;
+  }
+  .late {
+    animation-delay: 1.2s;
+  }
+  .later {
+    animation-delay: 2.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 :global(.accent)::after,
+    h1 :global(.zoom),
+    h1 :global(.zoom)::before,
+    h1 :global(.zoom)::after,
+    .twinkle {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>

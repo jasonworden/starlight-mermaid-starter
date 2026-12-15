@@ -1,19 +1,60 @@
 ---
 title: Customizing
-description: Change the diagram palette, caption wording and asset injection, and turn on build-time validation.
+description: Change the site's theme, logo and favicon, the diagram palette, caption wording and asset injection, and turn on build-time validation.
 ---
 
-The template uses astro-mermaid-kit at its defaults: `mermaidKit()` with no options, in
-`astro.config.ts`. Each section below names the option to change and links to the
+The template's look is a small layer on top of Starlight's, and its diagrams come from
+astro-mermaid-kit with one option set: `mermaidKit({ palette })` in `astro.config.ts`. The first two
+sections cover the look. The rest name a kit option to change and link to the
 [kit's README][readme], which lists every value.
+
+## Site theme
+
+`src/styles/theme.css` holds the whole theme, loaded through Starlight's `customCss`:
+
+- Starlight's colour variables: slate greys and a blue accent, for the dark and the light theme.
+- The logo's three colours, `--logo-pink`, `--logo-green` and `--logo-amber`, which the home page
+  also uses.
+- Fonts: headings in a rounded system face where there is one, and running text in Charter or the
+  system's nearest serif. No font is downloaded.
+- Small restyles: dotted outlines on inline code, a card around each diagram, and the sidebar's
+  current page.
+
+Change a colour by editing its variable. To go back to Starlight's own look, remove the `customCss`
+line from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
+page components still read the `--logo-*` and `--font-*` variables, so keep those or remove the
+components too.
+
+The home page is `src/content/docs/index.mdx`. Its hero is `src/components/Hero.astro`, which
+draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are `LintDemo.astro` and
+`Benefits.astro`. Remove `Hero` from `components` in `astro.config.ts` for Starlight's hero.
+
+The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
+light and dark, in place of Starlight's Dark, Light and Auto menu. The footer is
+`src/components/Footer.astro`: Starlight's own footer, then a "Built with" line and the `social`
+links from `astro.config.ts`. Edit the `builtWith` list there to credit what your site uses. Remove
+either name from `components` for Starlight's own.
+
+## Logo and favicon
+
+The header wordmark spells "Starlight Mermaid Starter", so replace it in your own site.
+`src/components/SiteTitle.astro` draws it from `src/lib/logo.ts`. For a plain text title, remove
+`SiteTitle` from `components` in `astro.config.ts` and delete both files: Starlight then shows the
+`title` from its config, or an image if you set its
+[`logo` option](https://starlight.astro.build/reference/configuration/#logo).
+
+The favicon is `public/favicon.svg`, the wordmark's first initial. Replace the file with your own
+icon.
 
 ## Palette
 
-Diagrams use the kit's `neutral` palette: cool grey surfaces with one indigo accent, in a light and
-a dark version. Starlight's theme switch picks the version. The other preset is `rose-teal`:
+Diagrams use the kit's `rose-teal` palette, in a light and a dark version, with the dark `page`
+colour set to the theme's dark background. The theme switch picks the version. The kit's
+default preset is `neutral`: cool grey surfaces with one indigo accent. To use it, leave the option
+out:
 
 ```ts
-mermaidKit({ palette: "rose-teal" });
+mermaidKit();
 ```
 
 To change some colours and keep the rest, override roles per mode with `definePalette()`:
@@ -30,8 +71,8 @@ const palette = definePalette({
 mermaidKit({ palette });
 ```
 
-Colours must be six-digit hex. Keep each mode's `page` role equal to Starlight's page background in
-that mode if you change it. The kit also writes the palette as CSS custom properties, such as
+Colours must be six-digit hex. Keep each mode's `page` role equal to the page background in that
+mode, `--sl-color-black` in `src/styles/theme.css`. The kit also writes the palette as CSS custom properties, such as
 `--mermaid-accent`, for your own CSS. See [Palettes][palettes].
 
 ## Caption wording

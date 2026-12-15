@@ -58,7 +58,8 @@ Change these before you publish:
 - `LICENSE`, `.github/CODEOWNERS`, `SECURITY.md`, `CODE_OF_CONDUCT.md` and
   `.github/ISSUE_TEMPLATE/config.yml`: the copyright holder, owner and contact links.
 - `CHANGELOG.md`: clear the template's entries.
-- `public/favicon.svg`: your own icon.
+- `public/favicon.svg`: your own icon, and the header wordmark. See
+  [Logo and favicon](../customizing/#logo-and-favicon).
 
 ## Check your work
 

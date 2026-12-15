@@ -1,0 +1,114 @@
+---
+title: Starlight Mermaid Starter
+description: A Starlight documentation starter where a mermaid code fence becomes a captioned, zoomable diagram that follows the light and dark theme.
+template: splash
+eyebrow:
+  label: Template
+  text: Start your own site from it on GitHub
+  link: https://github.com/merfolk-js/starlight-mermaid-starter/generate
+heroWords:
+  wavy: linted
+  zoom: zoomable
+hero:
+  title: Mermaid diagrams for Starlight, linted and zoomable
+  tagline: Write Mermaid diagrams as text beside your docs and publish them as themed, zoomable figures. Broken diagrams are caught before they reach a reader.
+  actions:
+    - text: Get started
+      link: getting-started/
+      icon: right-arrow
+    - text: Diagram gallery
+      link: gallery/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/merfolk-js/starlight-mermaid-starter
+      icon: github
+      variant: secondary
+---
+
+import { CardGrid, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components';
+import Benefits from '../../components/Benefits.astro';
+import LintDemo from '../../components/LintDemo.astro';
+
+## Try it
+
+Every diagram on this site is a plain `mermaid` fence in a Markdown file. Enlarge one, open its
+source, or switch the theme in the header to redraw it in the other palette.
+
+<Tabs>
+  <TabItem label="Flowchart">
+
+```mermaid
+flowchart LR
+    Fence["mermaid fence"] --> Lint["markdownlint and Prettier check it"]
+    Lint --> Build["the build makes a figure and a caption"]
+    Build --> Draw["the browser draws it in the current theme"]
+```
+
+  </TabItem>
+  <TabItem label="Sequence">
+
+```mermaid
+sequenceDiagram
+    actor Writer
+    participant Lint as Lint step
+    participant Build as Astro build
+    participant Reader as Reader's browser
+    Writer->>Lint: commit a mermaid fence
+    Lint-->>Writer: line and column of a mistake
+    Writer->>Build: push a valid diagram
+    Build->>Reader: figure, caption and buttons
+    Reader->>Reader: draw it in the current theme
+```
+
+  </TabItem>
+  <TabItem label="State">
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Checking: commit
+    Checking --> Draft: a diagram is broken
+    Checking --> Review: all diagrams valid
+    Review --> Draft: changes requested
+    Review --> Published: merge
+    Published --> Draft: edit the page
+    Published --> [*]
+```
+
+  </TabItem>
+</Tabs>
+
+## And a broken diagram never ships
+
+One bad line fails the lint step, on your machine and in CI, with the line and column to fix.
+
+<LintDemo />
+
+## Why use it
+
+<Benefits />
+
+## Docs
+
+<CardGrid>
+  <LinkCard
+    title="Getting started"
+    description="Make a site from the template, run it and add your first diagram."
+    href="getting-started/"
+  />
+  <LinkCard
+    title="Writing diagrams"
+    description="Fences, the MermaidDiagram component, accessible titles and linting."
+    href="writing-diagrams/"
+  />
+  <LinkCard
+    title="Customizing"
+    description="The palette, caption wording, the logo and this site's theme."
+    href="customizing/"
+  />
+  <LinkCard
+    title="Diagram gallery"
+    description="One diagram of every Mermaid type, in the light and dark palette."
+    href="gallery/"
+  />
+</CardGrid>
