@@ -1,8 +1,8 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import mermaidKit from 'astro-mermaid-kit';
-import { mermaidGrammar } from 'astro-mermaid-kit/grammar';
-import { definePalette } from 'astro-mermaid-kit/palettes';
+import mermaidKit from '@merfolk-js/astro-mermaid-kit';
+import { mermaidGrammar } from '@merfolk-js/astro-mermaid-kit/grammar';
+import { definePalette } from '@merfolk-js/astro-mermaid-kit/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
 
 // The diagram colours: the kit's rose-teal preset, which sits with the logo's colours. `page` colours

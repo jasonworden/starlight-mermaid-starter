@@ -60,7 +60,7 @@ mermaidKit();
 To change some colours and keep the rest, override roles per mode with `definePalette()`:
 
 ```ts
-import { definePalette } from "astro-mermaid-kit/palettes";
+import { definePalette } from "@merfolk-js/astro-mermaid-kit/palettes";
 
 const palette = definePalette({
   preset: "neutral",
@@ -131,8 +131,8 @@ mermaidKit({ validate: 'mermaid-lint' }),
 A fence that fails stays an ordinary code block, and the build logs a warning with the file and
 line. `validate: { onInvalid: 'error' }` fails the build instead. See [Validation][validation].
 
-[readme]: https://github.com/jasonworden/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md
-[palettes]: https://github.com/jasonworden/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#palettes
-[captions]: https://github.com/jasonworden/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#caption-wording
-[inject]: https://github.com/jasonworden/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#where-the-assets-go
-[validation]: https://github.com/jasonworden/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#validation
+[readme]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md
+[palettes]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#palettes
+[captions]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#caption-wording
+[inject]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#where-the-assets-go
+[validation]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#validation

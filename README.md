@@ -1,6 +1,6 @@
 # starlight-mermaid-starter
 
-[![ci](https://github.com/jasonworden/starlight-mermaid-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonworden/starlight-mermaid-starter/actions/workflows/ci.yml)
+[![ci](https://github.com/merfolk-js/starlight-mermaid-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/merfolk-js/starlight-mermaid-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live demo: [starlight-starter.merfolkjs.com](https://starlight-starter.merfolkjs.com)**, deployed from `main`.
@@ -18,12 +18,12 @@ flowchart LR
     Build --> Draw["the browser draws it in the current theme"]
 ```
 
-The diagrams are drawn by [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit),
+The diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit),
 set up in one line in `astro.config.ts`.
 
 ## Use this template
 
-[Create a repository from this template](https://github.com/jasonworden/starlight-mermaid-starter/generate),
+[Create a repository from this template](https://github.com/merfolk-js/starlight-mermaid-starter/generate),
 or select **Use this template** on GitHub. Then:
 
 ```bash
@@ -105,10 +105,10 @@ browser for `pnpm test:e2e`.
 
 ## Related projects
 
-- [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit) draws the diagrams. Its
+- [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit) draws the diagrams. Its
   README documents every option; this template links to it rather than repeating it. Problems with
   how a diagram, caption, Enlarge or the source view behaves belong in its issue tracker.
-- [astro-mermaid-starter](https://github.com/jasonworden/astro-mermaid-starter) is the sibling
+- [astro-mermaid-starter](https://github.com/merfolk-js/astro-mermaid-starter) is the sibling
   template for a plain Astro content site, with its own layout, Tailwind and the kit's `rose-teal`
   palette. Choose it for a site that is not documentation; choose this one for docs with
   Starlight's sidebar, search and theme switch.

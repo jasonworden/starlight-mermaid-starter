@@ -13,7 +13,7 @@ the setup current with Astro, Starlight, Mermaid, astro-mermaid-kit and mermaid-
 For anything larger, open an issue first.
 
 Problems with how diagrams are drawn, captioned, enlarged or shown as source belong in the
-[astro-mermaid-kit repository](https://github.com/jasonworden/astro-mermaid-kit/issues). Problems
+[astro-mermaid-kit repository](https://github.com/merfolk-js/astro-mermaid-kit/issues). Problems
 with Mermaid diagnostics or formatting belong in the
 [mermaid-lint repository](https://github.com/jasonworden/mermaid-lint/issues).
 

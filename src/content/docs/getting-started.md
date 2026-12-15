@@ -6,7 +6,7 @@ description: Create a documentation site from this template, run it locally and 
 ## Use this template
 
 On GitHub, open the
-[template repository](https://github.com/jasonworden/starlight-mermaid-starter) and select
+[template repository](https://github.com/merfolk-js/starlight-mermaid-starter) and select
 **Use this template**, then **Create a new repository**. GitHub copies every file into a new
 repository of yours, without the template's history.
 
