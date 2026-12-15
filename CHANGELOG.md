@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Move to `@merfolk-js/astro-mermaid-kit` 0.4.0, the kit's new package name, from
+  `astro-mermaid-kit` 0.2.0. Imports use the scoped name (`@merfolk-js/astro-mermaid-kit/grammar`,
+  `/components`, `/palettes`). The built pages' markup is unchanged; 0.3.0 adds opt-in fence
+  captions, per-diagram width and alignment, and ELK layout, which the template does not use.
+- The repository, the kit, the sibling astro-mermaid-starter and the README badge now link to the
+  `merfolk-js` GitHub organization.
 - A new look, shared with astro-mermaid-starter: a slate theme with a blue accent on top of
   Starlight's (`src/styles/theme.css`), rounded headings and serif running text, a header wordmark
   with each initial drawn as a small diagram, and a home page with its own hero, a tabbed diagram
@@ -52,4 +58,4 @@ All notable changes to this project are documented here. The format follows
 - `/llms.txt`, `/llms-full.txt` and `/llms-small.txt` for AI tools, written by starlight-llms-txt.
   Each diagram comes out once, as its `mermaid` source, and heading anchor links are left out.
 
-[Unreleased]: https://github.com/jasonworden/starlight-mermaid-starter/commits/main
+[Unreleased]: https://github.com/merfolk-js/starlight-mermaid-starter/commits/main
