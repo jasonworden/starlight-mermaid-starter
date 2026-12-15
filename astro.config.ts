@@ -25,12 +25,13 @@ export default defineConfig({
       // The site's look: colours, fonts and small restyles of Starlight's own parts.
       customCss: ['./src/styles/theme.css'],
       // The header wordmark, the theme switch, the home page hero and the footer, in place of
-      // Starlight's.
+      // Starlight's, and an `llms.txt` button before the social links.
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
       },
       // Highlights Mermaid source: in the diagrams' source view, in `mermaid` code blocks, and in
       // a `mermaid` fence shown inside a Markdown or MDX code block.
@@ -64,7 +65,7 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Guides',
-          items: ['getting-started', 'writing-diagrams', 'customizing', 'deploying'],
+          items: ['getting-started', 'writing-diagrams', 'customizing', 'deploying', 'ai-tools'],
         },
         'gallery',
       ],

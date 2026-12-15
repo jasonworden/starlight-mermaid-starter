@@ -32,21 +32,8 @@ Astro's [`base`](https://docs.astro.build/en/reference/configuration-reference/#
 
 ## Files for AI tools
 
-The build also writes three plain-text files for language models, following the
-[llms.txt](https://llmstxt.org/) convention:
-
-- `/llms.txt`: the site's title and description, with links to the other two.
-- `/llms-full.txt`: every page as Markdown, each diagram as its `mermaid` source.
-- `/llms-small.txt`: the same, without notes, tips and `<details>`, for small context windows.
-
-[starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes them. Change the
-description it uses with the `description` option in `astro.config.ts`.
-
-Each diagram is in the page twice: `pre.mermaid`, which the browser draws, and the hidden source
-view. `customSelectors` in `astro.config.ts` leaves out `pre.mermaid`, so the source view is the copy
-that reaches the files. A diagram with no source view is left out of them: `lightbox: false` or
-`sourceView: false` in `mermaidKit()` does that to every diagram, and `lightbox={false}` or
-`sourceView={false}` on a `<MermaidDiagram>` to that one.
+The build also writes `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, plain-text copies of the
+pages for AI tools. [Use with AI tools](../ai-tools/) says what each holds and how to change them.
 
 ## Choosing a setup
 

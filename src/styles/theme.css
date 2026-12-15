@@ -148,6 +148,19 @@ nav.sidebar a {
   margin-top: 3rem;
 }
 
+/* Tabs: Starlight's are a 30px row with a 1.2 line height, cramped beside the serif running text.
+   Give the labels room, and the row more space from the text above and the panel below. */
+.sl-markdown-content starlight-tabs:not(:first-child) {
+  margin-top: 1.5rem;
+}
+starlight-tabs .tab > [role='tab'] {
+  padding: 0.5rem 1rem;
+  line-height: 1.5;
+}
+starlight-tabs .tablist-wrapper ~ [role='tabpanel'] {
+  margin-top: 1.25rem;
+}
+
 /* A diagram in a tab that is not showing still needs a size to be drawn at, so such a tab is laid
    out at no height instead of being removed. */
 starlight-tabs [role='tabpanel'][hidden]:has(pre.mermaid) {
