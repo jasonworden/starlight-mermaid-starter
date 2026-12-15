@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A `mermaid` fence shown inside a Markdown or MDX code block, as in the examples on Writing
+  diagrams, is highlighted as Mermaid in place of one colour. The home page's lint example is now
+  an ordinary highlighted code block too.
+- Inline code in a heading no longer has a dotted box around it.
+
 ### Changed
 
 - Move to `@merfolk-js/astro-mermaid-kit` 0.4.0, the kit's new package name, from

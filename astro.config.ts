@@ -4,6 +4,7 @@ import mermaidKit from '@merfolk-js/astro-mermaid-kit';
 import { mermaidGrammar } from '@merfolk-js/astro-mermaid-kit/grammar';
 import { definePalette } from '@merfolk-js/astro-mermaid-kit/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { mermaidInMarkdown } from './src/lib/mermaid-in-markdown';
 
 // The diagram colours: the kit's rose-teal preset, which sits with the logo's colours. `page` colours
 // pie slice gaps and git label backgrounds, so the dark one is set to this site's dark background,
@@ -31,8 +32,9 @@ export default defineConfig({
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
       },
-      // Highlights Mermaid source, in the diagrams' source view and in `mermaid` code blocks.
-      expressiveCode: { shiki: { langs: [mermaidGrammar] } },
+      // Highlights Mermaid source: in the diagrams' source view, in `mermaid` code blocks, and in
+      // a `mermaid` fence shown inside a Markdown or MDX code block.
+      expressiveCode: { shiki: { langs: [mermaidGrammar, mermaidInMarkdown] } },
       plugins: [
         // Writes /llms.txt, /llms-full.txt and /llms-small.txt for AI tools, with links built from
         // `site`.
