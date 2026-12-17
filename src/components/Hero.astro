@@ -25,7 +25,10 @@ const heading = wrap(wrap(title, heroWords.wavy, 'accent'), heroWords.zoom, 'zoo
       eyebrow && (
         <p class="eyebrow">
           <span class="badge">{eyebrow.label}</span>
-          <a href={eyebrow.link}>
+          <a
+            href={eyebrow.link}
+            {...(/^https?:\/\//.test(eyebrow.link) ? { target: '_blank', rel: 'noopener' } : {})}
+          >
             {eyebrow.text}{' '}
             <span aria-hidden="true">→</span>
           </a>

@@ -1,3 +1,4 @@
+import type { RehypePlugin } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import mermaidKit from '@merfolk-js/astro-mermaid-kit';
@@ -5,6 +6,7 @@ import { mermaidGrammar } from '@merfolk-js/astro-mermaid-kit/grammar';
 import { definePalette } from '@merfolk-js/astro-mermaid-kit/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { mermaidInMarkdown } from './src/lib/mermaid-in-markdown';
+import { rehypeExternalLinks } from './src/lib/rehype-external-links';
 
 // The diagram colours: the kit's rose-teal preset, which sits with the logo's colours. `page` colours
 // pie slice gaps and git label backgrounds, so the dark one is set to this site's dark background,
@@ -16,6 +18,12 @@ export default defineConfig({
   // The template's live demo. Change it to the address your site is served from. See the Deploying
   // page.
   site: 'https://starlight-starter.merfolkjs.com',
+  markdown: {
+    // Links to other sites open in a new tab (src/lib/rehype-external-links.ts).
+    rehypePlugins: [
+      [rehypeExternalLinks as RehypePlugin, { site: 'https://starlight-starter.merfolkjs.com' }],
+    ],
+  },
   integrations: [
     // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
     // dark palette, with Enlarge and source buttons. It follows Starlight's theme switch.

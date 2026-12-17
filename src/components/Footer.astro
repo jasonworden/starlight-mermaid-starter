@@ -1,7 +1,7 @@
 ---
 // The page footer: Starlight's own (the edit link, last-updated date and previous / next links),
 // then a line of credits and the site's social links, the ones set as `social` in
-// astro.config.ts. Change the credits below to suit your site.
+// astro.config.ts. The credits open in a new tab. Change them to suit your site.
 //
 // To go back to Starlight's footer alone, remove `Footer` from `components` in astro.config.ts
 // and delete this file.
@@ -29,7 +29,12 @@ const list = new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts
     {
       list.map(({ type, value }) =>
         type === 'element' ? (
-          <a href={builtWith.find(({ name }) => name === value)?.href}>{value}</a>
+          <a
+            href={builtWith.find(({ name }) => name === value)?.href}
+            target="_blank"
+            rel="noopener"
+            set:text={value}
+          />
         ) : (
           value
         ),
