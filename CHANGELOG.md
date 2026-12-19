@@ -55,6 +55,9 @@ All notable changes to this project are documented here. The format follows
   `twitter:card` to `summary_large_image` but added no image, so previews showed none. Customizing
   says how to replace it.
 - `robots.txt`, which names the sitemap's address, built from `site`.
+- A full favicon set beside `favicon.svg`: `favicon.ico`, an apple-touch icon for iOS home screens,
+  and 192 and 512px icons (one maskable) listed in a new `site.webmanifest`. `pnpm icons` draws
+  them from `public/favicon.svg`, so a site made from the template replaces one file and reruns it.
 - A phone menu on the home page and the 404 page, which have no sidebar and so had no menu on a
   phone: the sidebar's links, then the `llms.txt` button and the theme switch
   (`src/components/Header.astro`). On every page, the menu's bottom row is pinned to the bottom of

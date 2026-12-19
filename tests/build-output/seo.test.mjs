@@ -54,3 +54,42 @@ describe('search engines', () => {
     expect(robots.split('\n')).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
   });
 });
+
+describe('icons', () => {
+  /** A PNG's width and height, from its IHDR chunk at bytes 16 and 20. */
+  const size = (data) => [data.readUInt32BE(16), data.readUInt32BE(20)];
+  const read = (file) => fs.readFileSync(path.join(dist, file));
+
+  it('links the ICO, the apple-touch icon and the manifest from every page', () => {
+    const missing = builtPages().filter((page) => {
+      const html = readBuilt(page);
+      return !(
+        html.includes('<link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"') &&
+        html.includes('<link rel="icon" href="/favicon.ico" sizes="48x48"') &&
+        html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png"') &&
+        html.includes('<link rel="manifest" href="/site.webmanifest"')
+      );
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it('packs 16, 32 and 48px images into favicon.ico', () => {
+    const ico = read('favicon.ico');
+    const count = ico.readUInt16LE(4);
+    const sizes = Array.from({ length: count }, (_, i) => ico.readUInt8(6 + 16 * i));
+    expect(sizes).toEqual([16, 32, 48]);
+  });
+
+  it('ships a 180px apple-touch icon', () => {
+    expect(size(read('apple-touch-icon.png'))).toEqual([180, 180]);
+  });
+
+  it('ships every icon the manifest lists, at its stated size', () => {
+    const manifest = JSON.parse(read('site.webmanifest').toString('utf8'));
+    expect(manifest.icons.length).toBeGreaterThan(0);
+    for (const icon of manifest.icons) {
+      const [w, h] = icon.sizes.split('x').map(Number);
+      expect(size(read(icon.src.slice(1))), icon.src).toEqual([w, h]);
+    }
+  });
+});

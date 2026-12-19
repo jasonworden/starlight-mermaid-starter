@@ -35,7 +35,9 @@ configuration. Its sibling for plain Astro sites is
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
 - `src/lib/mermaid-in-markdown.ts`: a grammar injection, registered with Expressive Code beside the
   kit's Mermaid grammar, that highlights a `mermaid` fence inside a Markdown or MDX code block.
-- `public/favicon.svg`: the favicon, the wordmark's first initial. `public/og-card.png`: the share
+- `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
+  (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
+  `public/site.webmanifest` lists from it; rerun it after changing the SVG. `public/og-card.png`: the share
   card every page links in `og:image` (`head` in `astro.config.ts`), drawn with merfolk-js/brand's
   card layout and the favicon's mark.
 - `src/pages/robots.txt.ts`: `robots.txt`, naming the sitemap from `site`.

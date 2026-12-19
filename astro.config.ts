@@ -36,6 +36,11 @@ export default defineConfig({
       // Starlight sets twitter:card to summary_large_image but adds no image of its own. To use
       // your own, replace public/og-card.png (1200x630) and its alt text; see the Customizing page.
       head: [
+        // Icons beside Starlight's favicon.svg, for browsers, iOS home screens and installed apps.
+        // `pnpm icons` draws them from public/favicon.svg.
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
         {
           tag: 'meta',
           attrs: { property: 'og:image', content: new URL('/og-card.png', site).href },
