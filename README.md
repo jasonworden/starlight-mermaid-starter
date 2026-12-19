@@ -42,7 +42,10 @@ After creating your repository, replace the template's details with your own:
 
 - `astro.config.ts`: `site` is the template's demo address, `https://starlight-starter.merfolkjs.com`. Set
   it to your site's address before you deploy. Change the Starlight `title`, the GitHub link in `social`, the `sidebar` and
-  the `description` passed to `starlightLlmsTxt()`.
+  the `description` passed to `starlightLlmsTxt()`, and the `og:image:alt` text in `head`.
+- `public/favicon.svg`: your icon; then run `pnpm icons` to redraw `favicon.ico` and the PNG icons
+  from it. `public/site.webmanifest`: `name` and `short_name`.
+- `public/og-card.png`: the 1200 by 630 share card that link previews show.
 - `src/content/docs/`: the pages.
 - `package.json`: `name`, `version`, `description` and `repository`.
 - `LICENSE`: the copyright holder.
@@ -62,6 +65,9 @@ After creating your repository, replace the template's details with your own:
 - **Look:** a small theme on top of Starlight's (`src/styles/theme.css`), a header wordmark, a
   one-button theme switch, a home page hero and a "Built with" footer (`src/components/`), and a favicon. The Customizing page says how to change or
   remove each.
+- **Search and link previews:** a share card on every page (`og:image`, with its size and alt
+  text), a favicon set with a web manifest drawn from one SVG by `pnpm icons`, a `robots.txt` that
+  names Starlight's sitemap, and a 404 page kept out of search results.
 - **Content:** a home page, Getting started, Writing diagrams (fences, the `<MermaidDiagram>`
   component in MDX, the lightbox and source view, accessible titles), Customizing, a diagram
   gallery with one diagram of each type, and Deploying.

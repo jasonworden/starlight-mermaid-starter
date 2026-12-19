@@ -13,16 +13,16 @@ import { rehypeExternalLinks } from './src/lib/rehype-external-links';
 // `--sl-color-black` in src/styles/theme.css. Remove `palette` below for the kit's default, neutral.
 const palette = definePalette({ preset: 'rose-teal', dark: { page: '#0f172b' } });
 
+// The template's live demo. Change it to the address your site is served from. See the Deploying
+// page.
+const site = 'https://starlight-starter.merfolkjs.com';
+
 // https://astro.build/config
 export default defineConfig({
-  // The template's live demo. Change it to the address your site is served from. See the Deploying
-  // page.
-  site: 'https://starlight-starter.merfolkjs.com',
+  site,
   markdown: {
     // Links to other sites open in a new tab (src/lib/rehype-external-links.ts).
-    rehypePlugins: [
-      [rehypeExternalLinks as RehypePlugin, { site: 'https://starlight-starter.merfolkjs.com' }],
-    ],
+    rehypePlugins: [[rehypeExternalLinks as RehypePlugin, { site }]],
   },
   integrations: [
     // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
@@ -32,6 +32,31 @@ export default defineConfig({
       title: 'Starlight Mermaid Starter',
       // The site's look: colours, fonts and small restyles of Starlight's own parts.
       customCss: ['./src/styles/theme.css'],
+      // The share card, shown when a link to any page is pasted into a chat app or social site.
+      // Starlight sets twitter:card to summary_large_image but adds no image of its own. To use
+      // your own, replace public/og-card.png (1200x630) and its alt text; see the Customizing page.
+      head: [
+        // Icons beside Starlight's favicon.svg, for browsers, iOS home screens and installed apps.
+        // `pnpm icons` draws them from public/favicon.svg.
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: new URL('/og-card.png', site).href },
+        },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'Starlight Mermaid Starter: linted, zoomable Mermaid diagrams for Starlight',
+          },
+        },
+      ],
+      // Keeps the 404 page out of search results (src/lib/route-data.ts).
+      routeMiddleware: './src/lib/route-data.ts',
       // The header wordmark, the theme switch, the home page hero and the footer, in place of
       // Starlight's, an `llms.txt` button before the social links, and a phone menu on the pages
       // with no sidebar.

@@ -10,6 +10,8 @@ stay small. These are out of scope: personal content, a custom theme, a search p
 Starlight's, a blog, RSS, i18n, analytics, deploy workflows, and cross-browser or
 visual-regression testing. Bug fixes, accuracy and clarity improvements to the pages, and keeping
 the setup current with Astro, Starlight, Mermaid, astro-mermaid-kit and mermaid-lint are welcome.
+So are fixes to the search and link-preview basics every site needs: page titles and descriptions,
+the share card, the icons, `robots.txt` and the sitemap.
 For anything larger, open an issue first.
 
 Problems with how diagrams are drawn, captioned, enlarged or shown as source belong in the

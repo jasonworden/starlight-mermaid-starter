@@ -48,8 +48,18 @@ The header wordmark spells "Starlight Mermaid Starter", so replace it in your ow
 `title` from its config, or an image if you set its
 [`logo` option](https://starlight.astro.build/reference/configuration/#logo).
 
-The favicon is `public/favicon.svg`, the wordmark's first initial. Replace the file with your own
-icon.
+The favicon is `public/favicon.svg`, the wordmark's first initial. Replace it with your own square
+SVG icon, then run `pnpm icons` to draw the rest of the set from it: `favicon.ico` for browsers
+that don't read SVG icons, `apple-touch-icon.png` for iOS home screens, and the PNG icons that
+`public/site.webmanifest` lists for installed apps. Change `name` and `short_name` in
+`site.webmanifest` to your site's name.
+
+## Share card
+
+`public/og-card.png` is the picture that chat apps and social sites show beside a link to any page
+of the site. It names this template, so replace it with your own 1200 by 630 PNG, and change its
+`og:image:alt` text in `head` in `astro.config.ts` to describe the new one. Its address is built from
+`site`, so it needs no other change.
 
 ## Palette
 
