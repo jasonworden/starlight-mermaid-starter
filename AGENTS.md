@@ -37,18 +37,21 @@ configuration. Its sibling for plain Astro sites is
   kit's Mermaid grammar, that highlights a `mermaid` fence inside a Markdown or MDX code block.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
-  `public/site.webmanifest` lists from it; rerun it after changing the SVG. `public/og-card.png`: the share
-  card every page links in `og:image` (`head` in `astro.config.ts`), drawn with merfolk-js/brand's
-  card layout and the favicon's mark.
+  `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
+  apple-touch icon and the manifest; Starlight links the SVG itself.
+- `public/og-card.png`: the 1200x630 share card every page links in `og:image` (`head` in
+  `astro.config.ts`, with its size and alt text). It was drawn outside this repository, with
+  merfolk-js/brand's card layout (`pnpm og` there) and the favicon's mark.
 - `src/pages/robots.txt.ts`: `robots.txt`, naming the sitemap from `site`.
-  `src/lib/route-data.ts`: Starlight route middleware that marks the 404 page `noindex` and drops
-  its canonical link.
+  `src/lib/route-data.ts`: Starlight route middleware that marks the 404 page `noindex, follow` and
+  drops its canonical link and `og:url`.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
 The components are markup and CSS; the one script, the theme switch's, is covered by the browser
-tests. There are no unit tests.
+tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
+the home page's title, the 404 page and `robots.txt`.
 
 ## Commands
 
@@ -61,6 +64,7 @@ tests.
 | ------------------------ | ------------------------------------------------------------------------------------------- |
 | `pnpm dev`               | Dev server.                                                                                 |
 | `pnpm build`             | Build to `dist/`.                                                                           |
+| `pnpm icons`             | Redraw the PNG and ICO icons from `public/favicon.svg`.                                     |
 | `pnpm format`            | Format everything, diagram source included.                                                 |
 | `pnpm lint`              | ESLint, markdownlint (with Mermaid validation), typos, knip, actionlint and zizmor.         |
 | `pnpm check`             | `astro check`.                                                                              |
@@ -90,6 +94,14 @@ tests.
   versions of typos, actionlint and zizmor in `ci.yml` are bumped by hand. Shared setup (pnpm, Node
   from `.node-version`, install) lives in `.github/actions/setup`.
 - knip fails on unused files, dependencies and exports: delete them.
+- `site` in `astro.config.ts` is the one place the site's address is written: canonical links, the
+  sitemap, `robots.txt` and the share card's address are all built from it. Don't hard-code it
+  elsewhere; tests may name the demo address.
+- After changing `public/favicon.svg`, run `pnpm icons` and commit the files it writes. Keep
+  `theme_color` in `public/site.webmanifest` equal to the dark `--sl-color-black`.
+- Keep every page's description between about 70 and 160 characters: it is the search snippet and
+  the link preview text. The home page's `head` sets a title without Starlight's " | <site title>",
+  which would repeat the name there.
 - Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
   secrets to the repository.
 
