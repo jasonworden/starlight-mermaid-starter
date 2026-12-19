@@ -51,6 +51,6 @@ describe('search engines', () => {
     const robots = readBuilt('robots.txt');
     expect(robots).toMatch(/^User-agent: \*$/m);
     expect(robots).not.toMatch(/^Disallow: \/\s*$/m);
-    expect(robots).toMatch(new RegExp(`^Sitemap: ${SITE}/sitemap-index\\.xml$`, 'm'));
+    expect(robots.split('\n')).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
   });
 });
