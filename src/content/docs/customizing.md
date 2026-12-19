@@ -51,6 +51,13 @@ The header wordmark spells "Starlight Mermaid Starter", so replace it in your ow
 The favicon is `public/favicon.svg`, the wordmark's first initial. Replace the file with your own
 icon.
 
+## Share card
+
+`public/og-card.png` is the picture that chat apps and social sites show beside a link to any page
+of the site. It names this template, so replace it with your own 1200 by 630 PNG, and change its
+`og:image:alt` text in `head` in `astro.config.ts` to describe the new one. Its address is built from
+`site`, so it needs no other change.
+
 ## Palette
 
 Diagrams use the kit's `rose-teal` palette, in a light and a dark version, with the dark `page`

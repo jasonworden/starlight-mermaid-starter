@@ -35,7 +35,12 @@ configuration. Its sibling for plain Astro sites is
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
 - `src/lib/mermaid-in-markdown.ts`: a grammar injection, registered with Expressive Code beside the
   kit's Mermaid grammar, that highlights a `mermaid` fence inside a Markdown or MDX code block.
-- `public/favicon.svg`: the favicon, the wordmark's first initial.
+- `public/favicon.svg`: the favicon, the wordmark's first initial. `public/og-card.png`: the share
+  card every page links in `og:image` (`head` in `astro.config.ts`), drawn with merfolk-js/brand's
+  card layout and the favicon's mark.
+- `src/pages/robots.txt.ts`: `robots.txt`, naming the sitemap from `site`.
+  `src/lib/route-data.ts`: Starlight route middleware that marks the 404 page `noindex` and drops
+  its canonical link.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.

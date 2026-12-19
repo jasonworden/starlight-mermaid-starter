@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The home page's title no longer repeats the site name ("Starlight Mermaid Starter | Starlight
+  Mermaid Starter").
+- The 404 page is marked `noindex` and has no canonical link, so search engines don't index it as
+  a page of the site.
 - A `mermaid` fence shown inside a Markdown or MDX code block, as in the examples on Writing
   diagrams, is highlighted as Mermaid in place of one colour. The home page's lint example is now
   an ordinary highlighted code block too.
@@ -46,6 +50,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A share card: every page links `public/og-card.png` in `og:image`, with its size and alt text,
+  so a link to the site shows a picture in chat apps and social sites. Starlight set
+  `twitter:card` to `summary_large_image` but added no image, so previews showed none. Customizing
+  says how to replace it.
+- `robots.txt`, which names the sitemap's address, built from `site`.
 - A phone menu on the home page and the 404 page, which have no sidebar and so had no menu on a
   phone: the sidebar's links, then the `llms.txt` button and the theme switch
   (`src/components/Header.astro`). On every page, the menu's bottom row is pinned to the bottom of
